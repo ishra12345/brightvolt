@@ -1,0 +1,2560 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brightvolt Contracts Private Limited | Dynamic Multi-Page Portal</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              amber: '#F38218',
+              orange: '#F25C05',
+              red: '#E51E25',
+              cyan: '#115588',
+              navy: '#0B3B60',
+              dark: '#07263F',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-transition {
+      animation: pageFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .grid-pulse {
+      animation: pulseLine 3s ease-in-out infinite;
+    }
+    @keyframes heroSlideReveal {
+      from { opacity: 0; transform: scale(1.02) translateX(12px); }
+      to { opacity: 1; transform: scale(1) translateX(0); }
+    }
+    .hero-slide-enter {
+      animation: heroSlideReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-[#F38218] selection:text-white overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- Persistent Top Utility Bar -->
+  <div class="bg-[#0B3B60] text-white text-xs sm:text-sm py-2 px-4 border-b border-[#115588]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="tel:+919458772063" class="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors">
+          <svg class="w-3.5 h-3.5 text-[#F38218] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>+91- 9458772063</span>
+        </a>
+        <a href="tel:+918800837880" class="hidden sm:inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors">
+          <svg class="w-3.5 h-3.5 text-[#F38218] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>+91- 8800837880</span>
+        </a>
+        <a href="mailto:info@brightvolt.in" class="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors">
+          <svg class="w-3.5 h-3.5 text-[#F38218] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>info@brightvolt.in</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden md:inline text-blue-200" id="top-location-label">Okhla Phase III, New Delhi - 110020</span>
+        <!-- Country / Language Converter EN & RU -->
+        <div class="inline-flex items-center bg-[#07263F] rounded-full p-0.5 border border-[#115588]" role="group" aria-label="Country and Language Converter">
+          <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-gradient-to-r from-[#F38218] to-[#E51E25] text-white shadow-sm flex items-center gap-1">
+            <span>EN</span>
+          </button>
+          <button id="btn-lang-ru" onclick="setLanguage('ru')" class="px-2.5 py-1 rounded-full text-xs font-bold transition-all text-blue-200 hover:text-white flex items-center gap-1">
+            <span>RU</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Sticky Header & Multi-Page Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Custom Brand Logo SVG (Orange-Red B Monogram with Blue Accent & BRIGHT VOLT Lightning Bolt O) -->
+        <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group focus:outline-none" aria-label="Brightvolt Contracts Private Limited Home">
+          <svg class="h-12 sm:h-14 w-auto shrink-0 transition-transform duration-300 group-hover:scale-[1.02]" viewBox="0 0 430 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bvOrangeRed" x1="20" y1="12" x2="75" y2="132" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F38218"/>
+                <stop offset="50%" stop-color="#F25C05"/>
+                <stop offset="100%" stop-color="#E51E25"/>
+              </linearGradient>
+              <linearGradient id="bvBlue" x1="125" y1="45" x2="125" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#115588"/>
+                <stop offset="100%" stop-color="#0B3B60"/>
+              </linearGradient>
+              <linearGradient id="bvVoltGrad" x1="305" y1="45" x2="365" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F38218"/>
+                <stop offset="100%" stop-color="#E51E25"/>
+              </linearGradient>
+            </defs>
+            
+            <!-- Stylized 'B' Monogram Emblem with Blue Accents -->
+            <path d="M22 44 C22 33, 32 28, 42 28 L42 42 C32 44, 25 50, 22 57 Z" fill="url(#bvBlue)"/>
+            <path d="M62 58 L78 58 L78 66 L62 66 Z" fill="url(#bvBlue)"/>
+            <path d="M107 82 C114 91, 114 108, 103 118 L99 106 C105 99, 106 90, 107 82 Z" fill="url(#bvBlue)"/>
+
+            <!-- Main Orange-to-Red Loop of 'B' -->
+            <path d="M22 44 L22 31 C22 18, 32 10, 46 10 L68 10 C84 10, 96 22, 96 38 C96 45, 93 52, 88 57 C101 63, 110 76, 110 92 C110 114, 93 132, 71 132 L42 132 C29 132, 20 123, 20 110 L20 68 C20 53, 31 42, 46 42 L72 42 C77 42, 80 39, 80 35 C80 30, 76 26, 70 26 L46 26 C40 26, 36 30, 36 36 L36 39 C29 40, 25 42, 22 44 Z M36 69 L36 108 C36 113, 40 116, 45 116 L70 116 C83 116, 94 105, 94 92 C94 79, 84 69, 71 69 L65 69 L65 82 C65 88, 69 91, 74 91 C79 91, 82 94, 82 98 C82 102, 78 105, 73 105 C60 105, 51 96, 51 83 L51 58 L46 58 C40 58, 36 63, 36 69 Z" fill="url(#bvOrangeRed)"/>
+
+            <!-- BRIGHT Text -->
+            <text x="128" y="88" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="45" letter-spacing="1.5" fill="url(#bvBlue)">BRIGHT</text>
+
+            <!-- VOLT Text with Lightning O -->
+            <text x="304" y="88" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="45" letter-spacing="1" fill="url(#bvVoltGrad)">V</text>
+            <circle cx="355" cy="72" r="16.5" stroke="url(#bvVoltGrad)" stroke-width="7.5" fill="none"/>
+            <polygon points="376,43 347,72 356,72 336,101 364,71 355,71" fill="url(#bvBlue)"/>
+            <text x="378" y="88" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="45" letter-spacing="1" fill="url(#bvVoltGrad)">LT</text>
+
+            <!-- Subtitle: Contracts Private Limited -->
+            <text x="130" y="118" font-family="'Inter', sans-serif" font-weight="600" font-size="21.5" letter-spacing="0.2" fill="#F38218">Contracts Private Limited</text>
+          </svg>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5" aria-label="Main Navigation">
+          <a href="#home" data-route="home" onclick="navigateTo('home'); return false;" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors" id="nav-home">Home</a>
+          
+          <!-- Directions Dropdown (Opens Separate Dedicated Pages) -->
+          <div class="relative group">
+            <button type="button" id="nav-directions-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#115588] hover:bg-blue-50/70 transition-colors focus:outline-none">
+              <span id="nav-directions-label">Directions</span>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#115588] transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="absolute left-0 top-full pt-2 w-80 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+              <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-2 space-y-1">
+                <a href="#mep" data-route="mep" onclick="navigateTo('mep'); return false;" class="flex items-start gap-3 p-3 rounded-xl hover:bg-orange-50/80 transition-colors group/item">
+                  <div class="w-9 h-9 rounded-lg bg-orange-100 text-[#F38218] flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-[#F38218] group-hover/item:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-slate-800 group-hover/item:text-[#E51E25]" id="sub-mep-title">Construction and MEP systems</div>
+                    <div class="text-xs text-slate-500 mt-0.5" id="sub-mep-desc">HT/LT electrical contracting, HVAC & BOQ estimator</div>
+                  </div>
+                </a>
+                <a href="#logistics" data-route="logistics" onclick="navigateTo('logistics'); return false;" class="flex items-start gap-3 p-3 rounded-xl hover:bg-blue-50/80 transition-colors group/item">
+                  <div class="w-9 h-9 rounded-lg bg-blue-100 text-[#115588] flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-[#115588] group-hover/item:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-slate-800 group-hover/item:text-[#115588]" id="sub-log-title">Supply & logistics</div>
+                    <div class="text-xs text-slate-500 mt-0.5" id="sub-log-desc">Cables, switchgear, tracking & India-CIS freight</div>
+                  </div>
+                </a>
+                <a href="#consulting" data-route="consulting" onclick="navigateTo('consulting'); return false;" class="flex items-start gap-3 p-3 rounded-xl hover:bg-amber-50/80 transition-colors group/item">
+                  <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-amber-500 group-hover/item:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-slate-800 group-hover/item:text-amber-600" id="sub-con-title">Business consulting</div>
+                    <div class="text-xs text-slate-500 mt-0.5" id="sub-con-desc">EPC advisory, energy audits & Indo-Russian trade</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a href="#projects" data-route="projects" onclick="navigateTo('projects'); return false;" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors" id="nav-projects">Projects</a>
+          <a href="#founder" data-route="founder" onclick="navigateTo('founder'); return false;" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors" id="nav-founder">Founder</a>
+          <a href="#news" data-route="news" onclick="navigateTo('news'); return false;" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors" id="nav-news">News</a>
+          <a href="#contact" data-route="contact" onclick="navigateTo('contact'); return false;" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors" id="nav-contact">Contact</a>
+        </nav>
+
+        <!-- Desktop Right CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" onclick="navigateTo('contact'); return false;" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#F38218] to-[#E51E25] hover:shadow-lg hover:shadow-orange-500/30 transition-all">
+            <span id="cta-get-in-touch">Get in touch</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+          <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#home" onclick="navigateTo('home'); closeMobileMenu(); return false;" class="block px-4 py-2.5 rounded-xl font-semibold text-slate-800 hover:bg-blue-50" id="mob-home">Home</a>
+      
+      <div class="rounded-xl bg-slate-50 p-3 space-y-1.5">
+        <div class="px-2 text-xs font-bold uppercase tracking-wider text-slate-400" id="mob-directions">Directions</div>
+        <a href="#mep" onclick="navigateTo('mep'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-white hover:text-[#E51E25]" id="mob-mep">Construction and MEP systems</a>
+        <a href="#logistics" onclick="navigateTo('logistics'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-white hover:text-[#115588]" id="mob-log">Supply & logistics</a>
+        <a href="#consulting" onclick="navigateTo('consulting'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-white hover:text-amber-600" id="mob-con">Business consulting</a>
+      </div>
+
+      <a href="#projects" onclick="navigateTo('projects'); closeMobileMenu(); return false;" class="block px-4 py-2.5 rounded-xl font-semibold text-slate-800 hover:bg-blue-50" id="mob-projects">Projects</a>
+      <a href="#founder" onclick="navigateTo('founder'); closeMobileMenu(); return false;" class="block px-4 py-2.5 rounded-xl font-semibold text-slate-800 hover:bg-blue-50" id="mob-founder">Founder</a>
+      <a href="#news" onclick="navigateTo('news'); closeMobileMenu(); return false;" class="block px-4 py-2.5 rounded-xl font-semibold text-slate-800 hover:bg-blue-50" id="mob-news">News</a>
+      <a href="#contact" onclick="navigateTo('contact'); closeMobileMenu(); return false;" class="block px-4 py-2.5 rounded-xl font-semibold text-slate-800 hover:bg-blue-50" id="mob-contact">Contact</a>
+      
+      <div class="pt-2">
+        <a href="#contact" onclick="navigateTo('contact'); closeMobileMenu(); return false;" class="block w-full text-center py-3 rounded-xl font-bold text-white bg-gradient-to-r from-[#F38218] to-[#E51E25]" id="mob-cta">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DYNAMIC MULTI-PAGE VIEWPORT -->
+  <main id="app-viewport" class="flex-1"></main>
+
+  <!-- Persistent About Us Strip (Displayed across pages to guarantee visibility of core brand statement) -->
+  <section class="bg-white border-t border-slate-200/90 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-r from-[#0B3B60] via-[#115588] to-[#0B3B60] p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#F38218] text-xs font-bold uppercase tracking-wider">
+            <span id="global-about-badge">About Us • Brightvolt Contracts Private Limited</span>
+          </div>
+          <p class="text-sm sm:text-base text-blue-50 leading-relaxed font-medium" id="global-about-copy">
+            Premier engineering firm in New Delhi specializing in exceptional electrical solutions. We provide high-quality cables, circuit breakers, power conditioning systems, and lighting fixtures. Trust our experts to enhance your space with reliable and efficient products. Contact us today!
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="#contact" onclick="navigateTo('contact'); return false;" class="px-5 py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#F38218] to-[#E51E25] hover:shadow-lg transition-all" id="global-about-btn">
+            Contact Us Today
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Persistent Corporate Footer -->
+  <footer class="bg-[#07263F] text-slate-300 border-t border-[#115588]/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-slate-700/70">
+        <div class="md:col-span-5 space-y-3">
+          <div class="text-white font-display font-extrabold text-xl tracking-tight">
+            Brightvolt Contracts Private Limited
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" id="footer-office-addr">
+            Get in touch: 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020
+          </p>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" id="footer-reg-addr">
+            Registered Address: 3rd Floor, Plot no 211, Okhla Phse III, New Delhi -110020
+          </p>
+          <div class="text-xs sm:text-sm space-y-1 pt-1">
+            <div>Phone: <a href="tel:+919458772063" class="text-white hover:text-[#F38218] font-medium">+91- 9458772063</a> | <a href="tel:+918800837880" class="text-white hover:text-[#F38218] font-medium">+91- 8800837880</a></div>
+            <div>Email: <a href="mailto:info@brightvolt.in" class="text-white hover:text-[#F38218] font-medium">info@brightvolt.in</a></div>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#F38218]" id="footer-pages-title">Pages & Directions</div>
+          <div class="grid grid-cols-2 gap-2 text-sm pt-1">
+            <a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-white transition-colors" id="f-link-home">Home</a>
+            <a href="#mep" onclick="navigateTo('mep'); return false;" class="hover:text-white transition-colors" id="f-link-mep">Construction & MEP</a>
+            <a href="#logistics" onclick="navigateTo('logistics'); return false;" class="hover:text-white transition-colors" id="f-link-log">Supply & logistics</a>
+            <a href="#consulting" onclick="navigateTo('consulting'); return false;" class="hover:text-white transition-colors" id="f-link-con">Business consulting</a>
+            <a href="#projects" onclick="navigateTo('projects'); return false;" class="hover:text-white transition-colors" id="f-link-proj">Projects</a>
+            <a href="#founder" onclick="navigateTo('founder'); return false;" class="hover:text-white transition-colors" id="f-link-fnd">Founder</a>
+            <a href="#news" onclick="navigateTo('news'); return false;" class="hover:text-white transition-colors" id="f-link-news">News</a>
+            <a href="#contact" onclick="navigateTo('contact'); return false;" class="hover:text-white transition-colors" id="f-link-cnt">Contact</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#F38218]" id="footer-legal-heading">Compliance & Legal</div>
+          <div class="flex items-center gap-3 text-sm">
+            <button type="button" onclick="openLegalModal('legal')" class="text-white hover:text-[#F38218] underline underline-offset-4" id="f-legal-btn">Legal Notice</button>
+            <span class="text-slate-500">|</span>
+            <button type="button" onclick="openLegalModal('privacy')" class="text-white hover:text-[#F38218] underline underline-offset-4" id="f-privacy-btn">Privacy</button>
+          </div>
+          <p class="text-xs text-slate-400">ISO-Compliant Electrical Engineering, MEP Contracting & Industrial Supply Chain.</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div>&copy; 2026 Brightvolt Contracts Private Limited. All rights reserved.</div>
+        <div>3rd Floor, Plot no 211, Okhla Phase III, New Delhi - 110020</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING WIDGETS: LEFT CORNER INSTANT Q&A + RIGHT CORNER WHATSAPP/CALL -->
+  <!-- ===================================================================== -->
+
+  <!-- Bottom-Left Corner: "Ask a question (online · instant answers)" -->
+  <div class="fixed bottom-4 left-4 z-50 flex flex-col items-start">
+    <div id="qa-widget-box" class="hidden mb-3 w-[320px] sm:w-[370px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#0B3B60] to-[#115588] p-4 text-white flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <h4 class="font-bold text-sm" id="qa-title">Brightvolt Instant Assistant</h4>
+          </div>
+          <p class="text-[11px] text-blue-100 mt-0.5" id="qa-sub">online · instant answers</p>
+        </div>
+        <button type="button" onclick="toggleQaWidget()" class="p-1.5 rounded-lg hover:bg-white/15 text-white" aria-label="Close Chat">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="qa-messages" class="p-4 h-64 overflow-y-auto space-y-3 bg-slate-50 text-xs sm:text-sm"></div>
+
+      <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
+        <button type="button" onclick="askQuickQuestion('products')" class="shrink-0 px-2.5 py-1 rounded-full bg-blue-50 text-[#115588] hover:bg-blue-100 text-[11px] font-semibold" id="qa-chip-1">Cables & Breakers</button>
+        <button type="button" onclick="askQuickQuestion('mep')" class="shrink-0 px-2.5 py-1 rounded-full bg-orange-50 text-[#F38218] hover:bg-orange-100 text-[11px] font-semibold" id="qa-chip-2">MEP & Quote</button>
+        <button type="button" onclick="askQuickQuestion('contact')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[11px] font-semibold" id="qa-chip-3">Delhi Office</button>
+      </div>
+
+      <form onsubmit="handleQaSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+        <input id="qa-input" type="text" placeholder="Type your question..." class="flex-1 px-3 py-2 rounded-xl bg-slate-100 text-xs sm:text-sm text-slate-800 outline-none focus:ring-2 focus:ring-[#115588]" />
+        <button type="submit" class="p-2.5 rounded-xl bg-gradient-to-r from-[#F38218] to-[#E51E25] text-white transition-colors" aria-label="Send Question">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" onclick="toggleQaWidget()" class="group flex items-center gap-3 px-4 py-3 rounded-full bg-white text-slate-900 shadow-2xl border border-slate-200/90 hover:border-[#115588] transition-all">
+      <span class="relative flex h-3 w-3">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+      </span>
+      <div class="text-left">
+        <div class="text-xs sm:text-sm font-extrabold text-slate-900 group-hover:text-[#115588] transition-colors" id="ask-btn-title">Ask a question</div>
+        <div class="text-[10px] sm:text-[11px] font-medium text-emerald-600" id="ask-btn-sub">online · instant answers</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- Bottom-Right Corner: Floating WhatsApp (+91-9458772063) & Call (+91-8800837880) -->
+  <div class="fixed bottom-4 right-4 z-50 flex flex-col gap-3">
+    <a href="tel:+918800837880" aria-label="Call Brightvolt" title="Call +91- 8800837880" class="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0B3B60] hover:bg-[#115588] text-white shadow-xl border border-blue-400/30 transition-all">
+      <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      <span class="hidden sm:inline text-xs font-bold" id="float-call-label">Call +91-8800837880</span>
+    </a>
+
+    <a href="https://wa.me/919458772063?text=Hello%20Brightvolt%20Contracts%20Private%20Limited!" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp +91- 9458772063" class="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl border border-emerald-400/30 transition-all">
+      <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+      <span class="hidden sm:inline text-xs font-bold">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Dynamic Modal (Used for Case Studies, Full News Articles, Legal Notice & Privacy) -->
+  <div id="dynamic-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-orange-50 text-[#F38218] text-xs font-bold uppercase tracking-wider">Details</span>
+          <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Title</h3>
+        </div>
+        <button type="button" onclick="closeDynamicModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="text-sm sm:text-base text-slate-600 leading-relaxed space-y-4"></div>
+      <div class="pt-3 border-t border-slate-100 flex justify-end gap-3">
+        <button type="button" onclick="closeDynamicModal()" class="px-5 py-2.5 rounded-xl bg-[#0B3B60] text-white text-sm font-bold hover:bg-[#115588] transition-colors" id="modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DYNAMIC MULTI-PAGE SPA ENGINE, DATA STORE & BILINGUAL TRANSLATIONS    -->
+  <!-- ===================================================================== -->
+  <script>
+    // Application State
+    const appState = {
+      lang: 'en',
+      route: 'home',
+      projectFilter: 'all',
+      projectSearch: '',
+      newsFilter: 'all',
+      newsSearch: '',
+      boqArea: 25000,
+      boqFacility: 'commercial',
+      boqScope: 'full_mep',
+      shipmentId: 'BV-IND-9482',
+      heroSlideIndex: 0,
+      heroAutoPlay: true,
+      openFaqIndex: 0,
+      homeMapZoom: 1,
+      homeMapFocus: 'office'
+    };
+
+    function setHomeMapFocus(focusKey) {
+      appState.homeMapFocus = focusKey;
+      if (appState.route === 'home') {
+        renderCurrentRoute(false);
+      }
+    }
+
+    function stepHomeMapZoom(delta) {
+      const next = Math.min(1.35, Math.max(0.85, Number((appState.homeMapZoom + delta).toFixed(2))));
+      appState.homeMapZoom = next;
+      if (appState.route === 'home') {
+        renderCurrentRoute(false);
+      }
+    }
+
+    function handleHomeInquirySubmit(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const name = String(formData.get('fullName') || '').trim();
+      const ticketId = 'BV-HOME-' + Math.floor(100000 + Math.random() * 900000);
+      const box = document.getElementById('home-inquiry-ticket-box');
+      if (!box) return;
+      box.innerHTML = appState.lang === 'ru'
+        ? `<div class="font-extrabold">Заявка отправлена! Код обращения: <span class="text-[#0B3B60]">${ticketId}</span></div><div>Спасибо, ${name}. Специалисты Brightvolt (info@brightvolt.in • +91- 9458772063 / +91- 8800837880) свяжутся с вами в ближайшее время.</div>`
+        : `<div class="font-extrabold">Inquiry Submitted! Reference Ticket ID: <span class="text-[#0B3B60]">${ticketId}</span></div><div>Thank you, ${name}. Our New Delhi desk (info@brightvolt.in • +91- 9458772063 / +91- 8800837880) will follow up promptly.</div>`;
+      box.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function toggleHomeFaq(idx) {
+      appState.openFaqIndex = appState.openFaqIndex === idx ? -1 : idx;
+      if (appState.route === 'home') {
+        renderCurrentRoute(false);
+      }
+    }
+
+    // Construction Hero Video Slider Scenes (HTML5 <video> with reliable animated construction canvas fallback)
+    const heroVideoSlides = [
+      {
+        id: 'scene-substation',
+        mode: 'substation',
+        videoSrc: 'https://assets.mixkit.co/videos/preview/mixkit-construction-site-with-cranes-and-workers-40275-large.mp4',
+        posterFallback: 'substation',
+        durationLabel: '00:18',
+        badgeEn: 'CONSTRUCTION VIDEO REEL 01 • 11kV/433V SUBSTATION & MEP',
+        badgeRu: 'ВИДЕОРОЛИК СТРОИТЕЛЬСТВА 01 • ПОДСТАНЦИЯ 11кВ/433В И MEP',
+        titleEn: 'High-Voltage Substation & MEP Construction in Action',
+        titleRu: 'Строительство подстанций ВН/НН и инженерных систем MEP',
+        captionEn: 'Turnkey 11kV/433V transformer bays, HT/LT switchgear installation, armored XLPE cable trays, and coordinated MEP commissioning.',
+        captionRu: 'Монтаж трансформаторных ячеек 11/433 кВ, распределительных щитов ВН/НН, кабельных лотков XLPE и пусконаладка систем MEP.',
+        spec1En: '11kV / 433V Grid Bay',
+        spec1Ru: 'Ячейка сети 11/433 кВ',
+        spec2En: 'IEC 60076 & CEA Compliant',
+        spec2Ru: 'Соответствие IEC 60076 и CEA',
+        spec3En: 'Zero-Downtime Cutover',
+        spec3Ru: 'Переключение без простоя'
+      },
+      {
+        id: 'scene-cables',
+        mode: 'cables',
+        videoSrc: 'https://assets.mixkit.co/videos/preview/mixkit-industrial-engineer-working-in-a-factory-40284-large.mp4',
+        posterFallback: 'cables',
+        durationLabel: '00:22',
+        badgeEn: 'CONSTRUCTION VIDEO REEL 02 • CABLES, BREAKERS & POWER QUALITY',
+        badgeRu: 'ВИДЕОРОЛИК СТРОИТЕЛЬСТВА 02 • КАБЕЛИ, АВТОМАТЫ И СТАБИЛИЗАЦИЯ',
+        titleEn: 'Precision Cables, Circuit Breakers & Power Conditioning',
+        titleRu: 'Кабели, автоматические выключатели и кондиционирование питания',
+        captionEn: 'High-grade XLPE & FRLS cables, selective MCCB/ACB protection, harmonic filters, voltage conditioners, and high-output lighting fixtures.',
+        captionRu: 'Кабели XLPE и FRLS, селективная защита MCCB/ACB, подавление гармоник, стабилизаторы питания и промышленные светильники.',
+        spec1En: 'XLPE / FRLS & Breakers',
+        spec1Ru: 'Кабели XLPE / FRLS и автоматы',
+        spec2En: 'Power Conditioning <4% THD',
+        spec2Ru: 'Стабилизация <4% THD',
+        spec3En: 'High-Efficiency Lighting',
+        spec3Ru: 'Эффективное освещение'
+      },
+      {
+        id: 'scene-logistics',
+        mode: 'logistics',
+        videoSrc: 'https://assets.mixkit.co/videos/preview/mixkit-cargo-containers-at-a-port-terminal-40262-large.mp4',
+        posterFallback: 'logistics',
+        durationLabel: '00:20',
+        badgeEn: 'CONSTRUCTION VIDEO REEL 03 • SUPPLY CHAIN & INDIA–CIS LOGISTICS',
+        badgeRu: 'ВИДЕОРОЛИК СТРОИТЕЛЬСТВА 03 • ПОСТАВКИ И ЛОГИСТИКА ИНДИЯ–СНГ',
+        titleEn: 'Turnkey Supply & Cross-Border Industrial Logistics',
+        titleRu: 'Комплексные поставки и международная логистика Индия–СНГ',
+        captionEn: 'Coordinated dispatch from our 3rd Floor, Plot no 211, Okhla Phase III, New Delhi hub to project sites across India and CIS/Russia corridors.',
+        captionRu: 'Скоординированная отгрузка из нашего офиса и хаба в Окхла Фаза III (Нью-Дели) на объекты в Индии и коридоре Индия–СНГ.',
+        spec1En: 'Okhla Phase III Dispatch',
+        spec1Ru: 'Отгрузка из Окхла Фаза III',
+        spec2En: 'India & CIS Corridors',
+        spec2Ru: 'Коридоры Индия и СНГ',
+        spec3En: 'Full QC & Documentation',
+        spec3Ru: 'Контроль QC и документы'
+      }
+    ];
+
+    let heroSliderTimer = null;
+    let heroCanvasRaf = null;
+
+    function syncHeroVideoPlayback() {
+      const videoEl = document.getElementById('hero-construction-video');
+      if (!videoEl) return;
+      videoEl.muted = true;
+      videoEl.playsInline = true;
+      if (appState.heroAutoPlay) {
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            // Animated construction canvas beneath/fallback remains active smoothly
+          });
+        }
+      } else {
+        videoEl.pause();
+      }
+    }
+
+    function startHeroCanvasRenderer() {
+      if (heroCanvasRaf) cancelAnimationFrame(heroCanvasRaf);
+      const canvas = document.getElementById('hero-construction-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(rect.width * dpr);
+          canvas.height = Math.floor(rect.height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      let t = 0;
+      let lastNow = performance.now();
+      function drawFrame(now) {
+        const currentNow = now || performance.now();
+        const dt = Math.min((currentNow - lastNow) * 0.001, 0.05);
+        lastNow = currentNow;
+        if (appState.heroAutoPlay) {
+          t += dt * 1.6;
+        }
+
+        const w = canvas.clientWidth || 640;
+        const h = canvas.clientHeight || 380;
+
+        // Deep Navy-Blue Engineering Backdrop
+        const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+        bgGrad.addColorStop(0, '#061D31');
+        bgGrad.addColorStop(0.55, '#0B3B60');
+        bgGrad.addColorStop(1, '#115588');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Blueprint Grid Lines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+        ctx.lineWidth = 1;
+        const step = 32;
+        for (let x = 0; x < w; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = 0; y < h; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        const slide = heroVideoSlides[appState.heroSlideIndex] || heroVideoSlides[0];
+
+        if (slide.mode === 'substation') {
+          // Animated Substation Gantries, Crane Boom & Power Pulse Wave
+          const towerXs = [w * 0.22, w * 0.5, w * 0.78];
+          towerXs.forEach((tx, idx) => {
+            const topY = h * 0.24;
+            const baseY = h * 0.8;
+            ctx.strokeStyle = idx === 1 ? '#F38218' : 'rgba(226, 240, 255, 0.75)';
+            ctx.lineWidth = idx === 1 ? 3 : 2.2;
+
+            ctx.beginPath();
+            ctx.moveTo(tx - 24, baseY);
+            ctx.lineTo(tx - 10, topY);
+            ctx.lineTo(tx + 10, topY);
+            ctx.lineTo(tx + 24, baseY);
+            ctx.stroke();
+
+            [0.35, 0.5].forEach(ratio => {
+              const ay = h * ratio;
+              ctx.beginPath();
+              ctx.moveTo(tx - 36, ay);
+              ctx.lineTo(tx + 36, ay);
+              ctx.stroke();
+
+              ctx.fillStyle = '#F38218';
+              ctx.beginPath();
+              ctx.arc(tx - 36, ay, 4.5, 0, Math.PI * 2);
+              ctx.arc(tx + 36, ay, 4.5, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          });
+
+          for (let i = 0; i < 2; i++) {
+            const x1 = towerXs[i] + 10;
+            const x2 = towerXs[i + 1] - 10;
+            const yTop = h * 0.24;
+            ctx.strokeStyle = 'rgba(243, 130, 24, 0.75)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x1, yTop);
+            ctx.quadraticCurveTo((x1 + x2) / 2, yTop + 26, x2, yTop);
+            ctx.stroke();
+
+            const prog = (t * 0.55 + i * 0.45) % 1;
+            const px = x1 + (x2 - x1) * prog;
+            const py = (1 - prog) * (1 - prog) * yTop + 2 * (1 - prog) * prog * (yTop + 26) + prog * prog * yTop;
+            ctx.fillStyle = '#FFBE55';
+            ctx.beginPath();
+            ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (slide.mode === 'cables') {
+          // Animated Voltage Waveform & Breaker / Conditioning Nodes
+          const midY = h * 0.54;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath();
+          ctx.moveTo(w * 0.08, midY);
+          ctx.lineTo(w * 0.92, midY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.strokeStyle = '#F38218';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let x = w * 0.08; x <= w * 0.92; x += 4) {
+            const norm = (x - w * 0.08) / (w * 0.84);
+            const y = midY + Math.sin(norm * Math.PI * 4 - t * 3.2) * (h * 0.17);
+            if (x === w * 0.08) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          ctx.strokeStyle = '#E51E25';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let x = w * 0.08; x <= w * 0.92; x += 5) {
+            const norm = (x - w * 0.08) / (w * 0.84);
+            const y = midY + Math.cos(norm * Math.PI * 4 - t * 3.2) * (h * 0.1);
+            if (x === w * 0.08) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          [0.25, 0.5, 0.75].forEach((rx, idx) => {
+            const bx = w * rx - 38;
+            const by = h * 0.22;
+            ctx.fillStyle = 'rgba(7, 38, 63, 0.92)';
+            ctx.strokeStyle = idx === 1 ? '#F38218' : '#38BDF8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(bx, by, 76, 34, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(idx === 0 ? 'MCCB / ACB' : idx === 1 ? 'AVR / THD' : 'XLPE / LED', bx + 38, by + 21);
+          });
+        } else {
+          // Animated Supply Chain & Corridor Route Nodes
+          const nodes = [
+            { x: w * 0.18, y: h * 0.62, label: 'OKHLA HUB' },
+            { x: w * 0.5, y: h * 0.34, label: 'QC & DISPATCH' },
+            { x: w * 0.82, y: h * 0.62, label: 'INDIA / CIS SITE' }
+          ];
+
+          ctx.strokeStyle = 'rgba(243, 130, 24, 0.65)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(nodes[0].x, nodes[0].y);
+          ctx.quadraticCurveTo(w * 0.34, h * 0.25, nodes[1].x, nodes[1].y);
+          ctx.quadraticCurveTo(w * 0.66, h * 0.25, nodes[2].x, nodes[2].y);
+          ctx.stroke();
+
+          const pulsePos = (t * 0.35) % 1;
+          const moverX = w * 0.18 + (w * 0.64) * pulsePos;
+          const moverY = h * 0.52 - Math.sin(pulsePos * Math.PI) * (h * 0.24);
+          ctx.fillStyle = '#F38218';
+          ctx.beginPath();
+          ctx.arc(moverX, moverY, 7, 0, Math.PI * 2);
+          ctx.fill();
+
+          nodes.forEach((n, i) => {
+            ctx.fillStyle = '#07263F';
+            ctx.strokeStyle = i === 1 ? '#F38218' : '#38BDF8';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#E2F1FF';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(n.label, n.x, n.y + 28);
+          });
+        }
+
+        heroCanvasRaf = requestAnimationFrame(drawFrame);
+      }
+
+      heroCanvasRaf = requestAnimationFrame(drawFrame);
+    }
+
+    function restartHeroAutoSlider() {
+      if (heroSliderTimer) clearInterval(heroSliderTimer);
+      if (appState.heroAutoPlay && appState.route === 'home') {
+        heroSliderTimer = setInterval(() => {
+          appState.heroSlideIndex = (appState.heroSlideIndex + 1) % heroVideoSlides.length;
+          if (appState.route === 'home') {
+            renderCurrentRoute(false);
+          }
+        }, 6500);
+      }
+    }
+
+    function setHeroSlide(index) {
+      appState.heroSlideIndex = (index + heroVideoSlides.length) % heroVideoSlides.length;
+      renderCurrentRoute(false);
+      restartHeroAutoSlider();
+    }
+
+    function stepHeroSlide(delta) {
+      setHeroSlide(appState.heroSlideIndex + delta);
+    }
+
+    function toggleHeroAutoPlay() {
+      appState.heroAutoPlay = !appState.heroAutoPlay;
+      syncHeroVideoPlayback();
+      restartHeroAutoSlider();
+      renderCurrentRoute(false);
+    }
+
+    function renderHomePage() {
+      const isRu = appState.lang === 'ru';
+      const activeSlide = heroVideoSlides[appState.heroSlideIndex] || heroVideoSlides[0];
+
+      const faqItems = [
+        {
+          qEn: 'Which core electrical products does Brightvolt Contracts Private Limited supply and engineer?',
+          qRu: 'Какие основные электротехнические решения и продукцию поставляет Brightvolt Contracts Private Limited?',
+          aEn: 'We supply and engineer high-quality cables (armored XLPE, FRLS, control and flexible copper/aluminum lines), circuit breakers (ACB, MCCB, MCB, RCBO), power conditioning systems (automatic voltage stabilizers, harmonic filters, APFC banks), and industrial/commercial lighting fixtures.',
+          aRu: 'Мы поставляем и внедряем высококачественные кабели (бронированные XLPE, FRLS, контрольные и гибкие медные/алюминиевые линии), автоматические выключатели (ACB, MCCB, MCB, RCBO), системы кондиционирования питания (стабилизаторы напряжения, фильтры гармоник, батареи APFC) и промышленные/коммерческие светильники.'
+        },
+        {
+          qEn: 'How do your Construction & MEP, Supply & Logistics, and Business Consulting divisions work together?',
+          qRu: 'Как взаимодействуют направления «Строительство и MEP», «Поставки и логистика» и «Бизнес-консалтинг»?',
+          aEn: 'Our three divisions operate as a single integrated chain: Business Consulting handles load audits, BOQ optimization, and bilateral trade advisory; Supply & Logistics sources and delivers tested equipment; and Construction & MEP executes safe installation, testing, and commissioning.',
+          aRu: 'Три подразделения работают как единая система: Бизнес-консалтинг выполняет энергоаудит, оптимизацию BOQ и торговый консалтинг; Поставки и логистика обеспечивают сертифицированное оборудование и доставку; Строительство и MEP выполняет электромонтаж и пусконаладку.'
+        },
+        {
+          qEn: 'Where is Brightvolt Contracts Private Limited located and how can we request a quotation?',
+          qRu: 'Где находится компания и как запросить коммерческое предложение?',
+          aEn: 'Our office and registered address is 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020 (Okhla Phse III, New Delhi -110020). You can call +91- 9458772063 or +91- 8800837880, email info@brightvolt.in, use WhatsApp, or submit a request on the Contact page.',
+          aRu: 'Наш офис и юридический адрес: 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020 (Okhla Phse III, New Delhi -110020). Связаться можно по телефонам +91- 9458772063 / +91- 8800837880, по почте info@brightvolt.in, через WhatsApp или форму на странице «Контакты».'
+        },
+        {
+          qEn: 'Can we switch the entire portal and technical explanations between English and Russian?',
+          qRu: 'Можно ли переключать интерфейс и описания между английским и русским языками?',
+          aEn: 'Yes. Use the EN / RU toggle in the top utility bar at any time to switch labels, engineering sections, project descriptions, news articles, and instant Q&A responses between English and Russian.',
+          aRu: 'Да. Переключатель EN / RU в верхней панели в любой момент меняет язык интерфейса, инженерных разделов, проектов, новостей и мгновенных ответов помощника между английским и русским языками.'
+        }
+      ];
+
+      return `
+        <div class="page-transition">
+          <!-- BAND 1: FULL-BLEED AUTOMATIC CONSTRUCTION VIDEO HERO SLIDER -->
+          <section class="relative overflow-hidden bg-gradient-to-br from-[#07263F] via-[#0B3B60] to-[#115588] text-white">
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 26px 26px;"></div>
+            <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[#F38218]/20 blur-3xl"></div>
+            <div class="absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-[#E51E25]/15 blur-3xl"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+              <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Hero Headline & CTAs -->
+                <div class="lg:col-span-6 space-y-6">
+                  <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-[#F38218] text-xs sm:text-sm font-bold">
+                    <span class="w-2 h-2 rounded-full bg-[#F38218] animate-ping"></span>
+                    <span>${isRu ? 'Brightvolt Contracts Private Limited • Нью-Дели' : 'Brightvolt Contracts Private Limited • New Delhi'}</span>
+                  </div>
+
+                  <h1 class="font-display text-3xl sm:text-4xl xl:text-[50px] font-extrabold tracking-tight leading-[1.12]">
+                    ${isRu
+                      ? 'Передовые электротехнические решения, MEP-системы и промышленная логистика'
+                      : 'Exceptional Electrical Solutions, Turnkey MEP Systems & Industrial Supply'}
+                  </h1>
+
+                  <p class="text-base sm:text-lg text-blue-100 leading-relaxed">
+                    ${isRu
+                      ? 'Ведущая инжиниринговая компания в Нью-Дели. Поставляем высококачественные кабели, автоматические выключатели, системы кондиционирования питания и осветительные приборы с полным циклом проектирования, строительства и логистики.'
+                      : 'Premier engineering firm in New Delhi specializing in high-quality cables, circuit breakers, power conditioning systems, and lighting fixtures—backed by turnkey MEP construction, supply logistics, and business consulting.'}
+                  </p>
+
+                  <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                    <a href="#mep" onclick="navigateTo('mep'); return false;" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#F38218] to-[#E51E25] hover:shadow-xl hover:shadow-orange-500/30 transition-all">
+                      <span>${isRu ? 'Строительство и MEP' : 'Construction & MEP'}</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                    <a href="#contact" onclick="navigateTo('contact'); return false;" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-sm transition-all">
+                      <span>${isRu ? 'Запросить расчет' : 'Get a Quote'}</span>
+                    </a>
+                  </div>
+
+                  <!-- Live Slide Specs Strip -->
+                  <div class="grid grid-cols-3 gap-3 pt-5 border-t border-white/15 text-xs">
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                      <div class="text-[11px] text-amber-300 font-bold uppercase">${isRu ? 'Параметр 01' : 'Spec 01'}</div>
+                      <div class="font-bold text-white mt-0.5">${isRu ? activeSlide.spec1Ru : activeSlide.spec1En}</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                      <div class="text-[11px] text-amber-300 font-bold uppercase">${isRu ? 'Параметр 02' : 'Spec 02'}</div>
+                      <div class="font-bold text-white mt-0.5">${isRu ? activeSlide.spec2Ru : activeSlide.spec2En}</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                      <div class="text-[11px] text-amber-300 font-bold uppercase">${isRu ? 'Параметр 03' : 'Spec 03'}</div>
+                      <div class="font-bold text-white mt-0.5">${isRu ? activeSlide.spec3Ru : activeSlide.spec3En}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Full-Bleed Automatic Construction Video Slider -->
+                <div class="lg:col-span-6">
+                  <div class="rounded-3xl bg-[#061D31]/95 backdrop-blur-md border border-white/20 shadow-2xl overflow-hidden">
+                    <!-- Top Video Status Header -->
+                    <div class="px-4 sm:px-5 py-3 bg-white/5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E51E25] text-white text-[11px] font-extrabold uppercase tracking-wider shrink-0">
+                          <span class="w-1.5 h-1.5 rounded-full bg-white ${appState.heroAutoPlay ? 'animate-ping' : ''}"></span>
+                          ${appState.heroAutoPlay ? (isRu ? 'АВТО-ВИДЕО' : 'AUTO VIDEO') : (isRu ? 'ПАУЗА' : 'PAUSED')}
+                        </span>
+                        <span class="text-[11px] sm:text-xs font-bold text-amber-300 truncate">${isRu ? activeSlide.badgeRu : activeSlide.badgeEn}</span>
+                      </div>
+                      <span class="text-xs font-bold text-blue-200 shrink-0">${activeSlide.durationLabel} • 0${appState.heroSlideIndex + 1}/0${heroVideoSlides.length}</span>
+                    </div>
+
+                    <!-- Construction Video + Animated Engineering Canvas Viewport -->
+                    <div class="relative w-full h-72 sm:h-80 bg-[#061D31] overflow-hidden">
+                      <canvas id="hero-construction-canvas" class="w-full h-full block"></canvas>
+                      <video
+                        id="hero-construction-video"
+                        src="${activeSlide.videoSrc}"
+                        class="hero-slide-enter absolute inset-0 w-full h-full object-cover opacity-55 mix-blend-lighten"
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        onerror="this.style.display='none';"
+                      ></video>
+
+                      <!-- Subtle Gradient Overlay & Overlay CTA -->
+                      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061D31] via-transparent to-[#061D31]/40"></div>
+                      <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-[#07263F]/85 border border-white/15 text-[11px] font-bold text-blue-100 backdrop-blur-sm">
+                          ${isRu ? activeSlide.spec1Ru : activeSlide.spec1En}
+                        </span>
+                        <a href="#projects" onclick="navigateTo('projects'); return false;" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#F38218] to-[#E51E25] text-white text-xs font-bold shadow-lg hover:opacity-95 transition-opacity">
+                          ${isRu ? 'Смотреть объекты →' : 'Inspect Site Reels →'}
+                        </a>
+                      </div>
+                    </div>
+
+                    <!-- Slide Caption, Progress Bars & Interactive Controls -->
+                    <div class="p-4 sm:p-5 bg-[#07263F] space-y-4">
+                      <div class="space-y-1">
+                        <h2 class="font-display text-lg sm:text-xl font-extrabold text-white">
+                          ${isRu ? activeSlide.titleRu : activeSlide.titleEn}
+                        </h2>
+                        <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+                          ${isRu ? activeSlide.captionRu : activeSlide.captionEn}
+                        </p>
+                      </div>
+
+                      <!-- Clickable Progress Indicators -->
+                      <div class="grid grid-cols-3 gap-2" role="tablist" aria-label="Construction Video Slides">
+                        ${heroVideoSlides.map((s, idx) => `
+                          <button type="button" onclick="setHeroSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-2 rounded-full overflow-hidden bg-white/15 hover:bg-white/25 transition-all">
+                            <span class="block h-full rounded-full transition-all duration-300 ${idx === appState.heroSlideIndex ? 'w-full bg-gradient-to-r from-[#F38218] to-[#E51E25]' : idx < appState.heroSlideIndex ? 'w-full bg-amber-300/60' : 'w-0'}"></span>
+                          </button>
+                        `).join('')}
+                      </div>
+
+                      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <span class="text-[11px] text-blue-200 font-medium">
+                          ${isRu ? 'Автопереключение каждые 6.5 сек' : 'Auto-advances every 6.5s'}
+                        </span>
+
+                        <div class="flex items-center gap-2">
+                          <button type="button" onclick="stepHeroSlide(-1)" aria-label="Previous Video Slide" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                          </button>
+                          <button type="button" onclick="toggleHeroAutoPlay()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors">
+                            ${appState.heroAutoPlay
+                              ? `<svg class="w-3.5 h-3.5 text-[#F38218]" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>${isRu ? 'Пауза' : 'Pause'}</span>`
+                              : `<svg class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>${isRu ? 'Авто' : 'Auto Play'}</span>`
+                            }
+                          </button>
+                          <button type="button" onclick="stepHeroSlide(1)" aria-label="Next Video Slide" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 2: QUICK STATS STRIP -->
+          <section class="py-8 bg-[#07263F] text-white border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center lg:text-left">
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-[#F38218]">150+</div>
+                <div class="text-xs sm:text-sm text-blue-100 mt-0.5">${isRu ? 'Завершенных объектов MEP и поставок' : 'Completed MEP & Supply Assignments'}</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">11kV / 433V</div>
+                <div class="text-xs sm:text-sm text-blue-100 mt-0.5">${isRu ? 'Высоковольтные и низковольтные сети' : 'HT & LT Power Distribution'}</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-amber-300">100%</div>
+                <div class="text-xs sm:text-sm text-blue-100 mt-0.5">${isRu ? 'Проверка качества и соответствия' : 'Quality & Compliance Verification'}</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">24/7</div>
+                <div class="text-xs sm:text-sm text-blue-100 mt-0.5">${isRu ? 'Связь из Нью-Дели и поддержка' : 'New Delhi Desk & Client Support'}</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 3: ABOUT US & ENGINEERING OVERVIEW -->
+          <section class="py-16 sm:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+              <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-orange-50 text-[#F38218] text-xs font-bold uppercase tracking-wider">
+                    ${isRu ? 'О компании • Нью-Дели' : 'About Us • Brightvolt Contracts Private Limited'}
+                  </span>
+                  <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                    ${isRu
+                      ? 'Инженерная точность в Нью-Дели для энергетических и строительных проектов'
+                      : 'Premier Engineering Firm in New Delhi for Electrical & MEP Excellence'}
+                  </h2>
+                  <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                    ${isRu
+                      ? 'Ведущая инжиниринговая компания в Нью-Дели, специализирующаяся на передовых электротехнических решениях. Мы поставляем высококачественные кабели, автоматические выключатели, системы кондиционирования электропитания и осветительные приборы. Доверьтесь нашим экспертам, чтобы оснастить ваш объект надежной и эффективной продукцией. Свяжитесь с нами сегодня!'
+                      : 'Premier engineering firm in New Delhi specializing in exceptional electrical solutions. We provide high-quality cables, circuit breakers, power conditioning systems, and lighting fixtures. Trust our experts to enhance your space with reliable and efficient products. Contact us today!'}
+                  </p>
+                </div>
+
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                  <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90">
+                    <div class="text-3xl font-extrabold text-[#0B3B60]">Cables</div>
+                    <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">${isRu ? 'Силовые, контрольные и FRLS' : 'Armored XLPE, FRLS & Control'}</div>
+                  </div>
+                  <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90">
+                    <div class="text-3xl font-extrabold text-[#F38218]">Breakers</div>
+                    <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">${isRu ? 'ACB, MCCB, MCB и RCBO' : 'ACB, MCCB, MCB & RCBO'}</div>
+                  </div>
+                  <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90">
+                    <div class="text-3xl font-extrabold text-[#E51E25]">Power QC</div>
+                    <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">${isRu ? 'Стабилизация и фильтрация' : 'Conditioning & APFC Systems'}</div>
+                  </div>
+                  <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90">
+                    <div class="text-3xl font-extrabold text-[#115588]">Lighting</div>
+                    <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">${isRu ? 'Промышленные и LED светильники' : 'Industrial & Architectural LED'}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 4: CORE ELECTRICAL & MEP SOLUTIONS MATRIX -->
+          <section class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#F38218]">${isRu ? 'Продуктовый портфель' : 'Core Electrical & MEP Solutions Matrix'}</span>
+                  <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+                    ${isRu ? 'Кабели, выключатели, кондиционирование питания и свет' : 'Cables, Circuit Breakers, Power Conditioning & Lighting'}
+                  </h2>
+                </div>
+                <a href="#logistics" onclick="navigateTo('logistics'); return false;" class="text-sm font-bold text-[#115588] hover:underline">
+                  ${isRu ? 'Каталог и логистика →' : 'Explore Supply Catalog →'}
+                </a>
+              </div>
+
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-3">
+                  <div class="w-11 h-11 rounded-2xl bg-orange-100 text-[#F38218] flex items-center justify-center font-extrabold">01</div>
+                  <h3 class="font-display text-lg font-extrabold text-slate-900">${isRu ? 'Кабельная продукция' : 'High-Quality Cables'}</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    ${isRu ? 'Бронированные силовые кабели XLPE, безгалогенные FRLS, контрольные и гибкие медные линии.' : 'Armored XLPE power cables, FRLS fire-retardant lines, control cables, and instrumentation wiring.'}
+                  </p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-3">
+                  <div class="w-11 h-11 rounded-2xl bg-blue-100 text-[#115588] flex items-center justify-center font-extrabold">02</div>
+                  <h3 class="font-display text-lg font-extrabold text-slate-900">${isRu ? 'Автоматические выключатели' : 'Circuit Breakers'}</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    ${isRu ? 'Воздушные (ACB), в литом корпусе (MCCB), MCB и RCBO с высокой отключающей способностью.' : 'Air Circuit Breakers (ACB), MCCBs, MCBs, and RCBOs engineered for rapid fault isolation.'}
+                  </p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-3">
+                  <div class="w-11 h-11 rounded-2xl bg-red-100 text-[#E51E25] flex items-center justify-center font-extrabold">03</div>
+                  <h3 class="font-display text-lg font-extrabold text-slate-900">${isRu ? 'Кондиционирование питания' : 'Power Conditioning Systems'}</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    ${isRu ? 'Стабилизаторы напряжения, компенсация реактивной мощности APFC и подавление гармоник.' : 'Automatic voltage stabilizers, harmonic filters, and APFC banks for clean industrial power.'}
+                  </p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-3">
+                  <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold">04</div>
+                  <h3 class="font-display text-lg font-extrabold text-slate-900">${isRu ? 'Осветительные приборы' : 'Lighting Fixtures'}</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    ${isRu ? 'Высокоэффективные промышленные светильники high-bay, уличное и архитектурное LED-освещение.' : 'High-bay industrial luminaires, commercial panels, and architectural lighting fixtures.'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 5: THREE STRATEGIC DIRECTIONS DEEP-DIVE -->
+          <section class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 text-[#115588] text-xs font-bold uppercase tracking-wider">
+                  ${isRu ? 'Направления деятельности' : 'Three Strategic Directions Deep-Dive'}
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">
+                  ${isRu ? 'Специализированные подразделения компании' : 'Dedicated Divisions Built for Scale'}
+                </h2>
+              </div>
+
+              <div class="grid md:grid-cols-3 gap-8">
+                <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-8 flex flex-col justify-between hover:border-[#F38218] hover:shadow-xl transition-all">
+                  <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-100 text-[#F38218] flex items-center justify-center">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-extrabold text-slate-900">${isRu ? 'Строительство и инженерные системы (MEP)' : 'Construction and MEP systems'}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                      ${isRu
+                        ? 'Подстанции ВН/НН, силовые щиты, ОВиК, пожарная безопасность и интерактивный онлайн-калькулятор сметы BOQ.'
+                        : 'Turnkey HT/LT electrical contracting, HVAC, fire safety, switchgear integration, plus an interactive online BOQ & Quote Estimator.'}
+                    </p>
+                  </div>
+                  <div class="pt-6">
+                    <a href="#mep" onclick="navigateTo('mep'); return false;" class="inline-flex items-center gap-2 text-sm font-bold text-[#E51E25] hover:gap-3 transition-all">
+                      <span>${isRu ? 'Открыть страницу MEP' : 'Open MEP Systems Page'}</span>
+                      <span>→</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-8 flex flex-col justify-between hover:border-[#115588] hover:shadow-xl transition-all">
+                  <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-[#115588] flex items-center justify-center">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-extrabold text-slate-900">${isRu ? 'Поставки и логистика' : 'Supply & logistics'}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                      ${isRu
+                        ? 'Оптовые поставки кабелей, выключателей, стабилизаторов и светильников по Индии и СНГ с трекингом грузов.'
+                        : 'OEM procurement of cables, transformers, switchgear & lighting across India & CIS/Russia with live shipment tracking.'}
+                    </p>
+                  </div>
+                  <div class="pt-6">
+                    <a href="#logistics" onclick="navigateTo('logistics'); return false;" class="inline-flex items-center gap-2 text-sm font-bold text-[#115588] hover:gap-3 transition-all">
+                      <span>${isRu ? 'Открыть страницу логистики' : 'Open Supply & Logistics Page'}</span>
+                      <span>→</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-8 flex flex-col justify-between hover:border-amber-500 hover:shadow-xl transition-all">
+                  <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-extrabold text-slate-900">${isRu ? 'Бизнес-консалтинг' : 'Business consulting'}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                      ${isRu
+                        ? 'EPC-консалтинг, энергоаудит, нормативное сопровождение и развитие торговли между Индией и Россией.'
+                        : 'Turnkey EPC advisory, regulatory compliance, energy audits, feasibility studies & India-Russia industrial trade.'}
+                    </p>
+                  </div>
+                  <div class="pt-6">
+                    <a href="#consulting" onclick="navigateTo('consulting'); return false;" class="inline-flex items-center gap-2 text-sm font-bold text-amber-600 hover:gap-3 transition-all">
+                      <span>${isRu ? 'Открыть страницу консалтинга' : 'Open Business Consulting Page'}</span>
+                      <span>→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 6: 6-PHASE END-TO-END TURNKEY EXECUTION LIFECYCLE -->
+          <section class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#E51E25]">${isRu ? 'Полный жизненный цикл' : 'End-to-End Turnkey Execution Lifecycle'}</span>
+                  <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+                    ${isRu ? '6 этапов реализации проекта под ключ' : 'Six Phases from Engineering Study to Commissioning'}
+                  </h2>
+                </div>
+                <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700">
+                  IEC • BIS • CEA • NBC ${isRu ? 'Стандарты' : 'Compliance'}
+                </span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${[
+                  { phase: 'PHASE 01', enTitle: 'Site Survey & Load Modeling', ruTitle: 'Обследование и расчет нагрузок', enDesc: 'Detailed site inspection, maximum demand calculation, short-circuit study, and power quality baseline.', ruDesc: 'Обследование площадки, расчет максимальной нагрузки, токов короткого замыкания и качества сети.' },
+                  { phase: 'PHASE 02', enTitle: 'BOQ & Engineering Design', ruTitle: 'Спецификация BOQ и проект', enDesc: 'Single-line diagrams, cable sizing, breaker selectivity schedules, and lighting lux layouts.', ruDesc: 'Однолинейные схемы, выбор сечений кабелей, селективность автоматов и светотехнические расчеты.' },
+                  { phase: 'PHASE 03', enTitle: 'Certified Procurement & QC', ruTitle: 'Закупка и контроль QC', enDesc: 'Factory inspection and test certificate verification for cables, circuit breakers, stabilizers, and luminaires.', ruDesc: 'Заводская проверка и контроль сертификатов на кабели, выключатели, стабилизаторы и светильники.' },
+                  { phase: 'PHASE 04', enTitle: 'Logistics & Site Mobilization', ruTitle: 'Логистика и мобилизация', enDesc: 'Scheduled dispatch from New Delhi with protective packaging, crane handling, and safety briefings.', ruDesc: 'Плановая отгрузка из Нью-Дели, защитная упаковка, такелаж и инструктаж по безопасности.' },
+                  { phase: 'PHASE 05', enTitle: 'MEP & Electrical Installation', ruTitle: 'Монтаж электросетей и MEP', enDesc: 'Precision installation of trays, armored feeders, distribution panels, earthing grids, and lighting.', ruDesc: 'Монтаж кабельных трасс, бронированных линий, распределительных щитов, заземления и освещения.' },
+                  { phase: 'PHASE 06', enTitle: 'Testing, Handover & Support', ruTitle: 'Испытания, сдача и сервис', enDesc: 'Insulation resistance, relay/breaker trip checks, full-load run, documentation handover, and support.', ruDesc: 'Измерение сопротивления изоляции, проверка срабатывания защиты, нагрузочные тесты и поддержка.' }
+                ].map(item => `
+                  <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-xs font-extrabold text-[#F38218]">${item.phase}</div>
+                    <h3 class="font-bold text-lg text-slate-900">${isRu ? item.ruTitle : item.enTitle}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">${isRu ? item.ruDesc : item.enDesc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 7: INDUSTRIAL & COMMERCIAL SECTOR APPLICATIONS -->
+          <section class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#115588]">${isRu ? 'Отраслевые решения' : 'Industrial & Commercial Sector Applications'}</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+                  ${isRu ? 'Отрасли, которым мы обеспечиваем надежное питание' : 'Sectors Powered by Brightvolt Engineering'}
+                </h2>
+              </div>
+
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${[
+                  { en: 'Manufacturing & Factories', ru: 'Производство и заводы', descEn: 'Heavy feeder cables, motor protection breakers, harmonic conditioning, and high-bay lighting.', descRu: 'Силовые кабели, защита двигателей, фильтрация гармоник и промышленный свет.' },
+                  { en: 'Commercial & Corporate Towers', ru: 'Бизнес-центры и офисы', descEn: 'Clean distribution boards, emergency/exit lighting, structured MEP pathways, and energy efficiency.', descRu: 'Распределительные щиты, аварийное освещение, трассы MEP и энергоэффективность.' },
+                  { en: 'Warehousing & Cold Chain', ru: 'Склады и логистические парки', descEn: 'Wide-area LED illumination, surge & voltage conditioning, and reliable power continuity.', descRu: 'Равномерное LED-освещение, стабилизация напряжения и бесперебойное питание.' },
+                  { en: 'Hospitals & Critical Facilities', ru: 'Больницы и объекты связи', descEn: 'Selective fault isolation, clean conditioned power, and high-reliability switchgear.', descRu: 'Селективная защита, стабилизированное питание и надежное распределительное оборудование.' }
+                ].map(sec => `
+                  <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-2">
+                    <h3 class="font-display font-extrabold text-lg text-slate-900">${isRu ? sec.ru : sec.en}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${isRu ? sec.descRu : sec.descEn}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 8: SUPPLY CHAIN & CROSS-BORDER LOGISTICS CORRIDOR -->
+          <section class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#F38218]">${isRu ? 'Цепочки поставок и логистика' : 'Supply Chain & Cross-Border Logistics Corridor'}</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+                  ${isRu ? 'Координация поставок из Нью-Дели по Индии и международным маршрутам' : 'Coordinated Supply & Freight from New Delhi Across India & CIS'}
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  ${isRu
+                    ? 'Опираясь на нашу базу в Окхла Фаза III (Нью-Дели), мы организуем комплектацию, проверку качества и доставку кабельной продукции, автоматических выключателей, систем стабилизации питания и светильников для проектов в Индии и в рамках торгово-логистических связей с Россией и странами СНГ.'
+                    : 'Operating from Okhla Phase III, New Delhi, we coordinate sourcing, quality verification, export/domestic packing, and scheduled freight for cables, circuit breakers, power conditioning systems, and lighting fixtures across India and bilateral India–CIS/Russia trade corridors.'}
+                </p>
+                <div class="pt-2">
+                  <a href="#logistics" onclick="navigateTo('logistics'); return false;" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0B3B60] hover:bg-[#115588] text-white text-sm font-bold transition-colors">
+                    <span>${isRu ? 'Открыть трекер поставок и каталог' : 'Open Supply & Logistics Tracker'}</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#115588]">${isRu ? 'Ключевые преимущества логистики' : 'Logistics Capabilities'}</div>
+                <ul class="space-y-2.5 text-sm text-slate-700">
+                  <li class="flex items-start gap-2"><span class="text-[#F38218] font-bold">✓</span><span>${isRu ? 'Консолидация партий кабелей, щитов и светильников' : 'Consolidated dispatch of cables, breakers, power units & lighting'}</span></li>
+                  <li class="flex items-start gap-2"><span class="text-[#F38218] font-bold">✓</span><span>${isRu ? 'Проверка технической документации и сертификатов' : 'Technical datasheet & test report verification prior to dispatch'}</span></li>
+                  <li class="flex items-start gap-2"><span class="text-[#F38218] font-bold">✓</span><span>${isRu ? 'Поддержка на английском и русском языках' : 'Bilingual coordination (EN / RU) for partner teams'}</span></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 9: QUALITY ASSURANCE, SAFETY (HSE) & COMPLIANCE STANDARDS -->
+          <section class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#E51E25]">${isRu ? 'Качество и охрана труда' : 'Quality Assurance, Safety (HSE) & Compliance'}</span>
+                  <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+                    ${isRu ? 'Безопасность персонала и надежность оборудования' : 'Zero-Compromise Electrical Safety & Standards'}
+                  </h2>
+                </div>
+              </div>
+
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-2">
+                  <h3 class="font-display font-extrabold text-lg text-slate-900">${isRu ? 'Протоколы безопасности HSE' : 'Site HSE & Lockout-Tagout'}</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">${isRu ? 'Средства индивидуальной защиты, допуски к работам и строгие процедуры отключения перед монтажом.' : 'PPE enforcement, permit-to-work discipline, and safe isolation procedures before installation.'}</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-2">
+                  <h3 class="font-display font-extrabold text-lg text-slate-900">${isRu ? 'Селективная защита и изоляция' : 'Selective Protection & Insulation'}</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">${isRu ? 'Согласование характеристик выключателей, заземления и изоляции кабельных линий.' : 'Coordinated breaker tripping curves, earthing continuity, and insulation testing.'}</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-2">
+                  <h3 class="font-display font-extrabold text-lg text-slate-900">${isRu ? 'Прозрачная приемка' : 'Documented Commissioning'}</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">${isRu ? 'Полный комплект исполнительных схем, контрольных проверок и рекомендаций по эксплуатации.' : 'Complete test records, circuit schedules, and practical operation guidelines.'}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 10: FEATURED PROJECTS SHOWCASE -->
+          <section class="py-16 bg-slate-50 border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#F38218]">${isRu ? 'Избранные кейсы' : 'Featured Projects Showcase'}</span>
+                  <h2 class="font-display text-3xl font-extrabold text-slate-900 mt-1">${isRu ? 'Реализованные проекты' : 'Recent Engineering & Supply Projects'}</h2>
+                </div>
+                <a href="#projects" onclick="navigateTo('projects'); return false;" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0B3B60] text-white text-sm font-bold hover:bg-[#115588] transition-colors">
+                  <span>${isRu ? 'Все проекты и фильтры' : 'View All Projects'}</span>
+                  <span>→</span>
+                </a>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                ${projectsData.slice(0, 2).map(p => `
+                  <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between space-y-4">
+                    <div>
+                      <div class="flex items-center justify-between text-xs font-bold">
+                        <span class="px-3 py-1 rounded-full bg-blue-50 text-[#115588]">${isRu ? p.catLabelRu : p.catLabelEn}</span>
+                        <span class="text-slate-400">${p.metric}</span>
+                      </div>
+                      <h3 class="font-display text-xl font-extrabold text-slate-900 mt-3">${isRu ? p.titleRu : p.titleEn}</h3>
+                      <p class="text-sm text-slate-600 mt-2 leading-relaxed">${isRu ? p.summaryRu : p.summaryEn}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between">
+                      <span class="text-xs font-semibold text-slate-500">${isRu ? p.locationRu : p.locationEn}</span>
+                      <button type="button" onclick="openCaseStudyModal('${p.id}')" class="text-xs font-bold text-[#E51E25] hover:underline">
+                        ${isRu ? 'Подробнее о кейсе →' : 'View Case Study →'}
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 11: LEADERSHIP & FOUNDER VISION -->
+          <section class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#F38218]">${isRu ? 'Руководство и стратегия' : 'Leadership & Founder Vision'}</span>
+                <h2 class="font-display text-3xl font-extrabold text-slate-900">
+                  ${isRu ? 'Ответственный подход к каждому контракту' : 'Accountable Engineering & Long-Term Partnerships'}
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  ${isRu
+                    ? 'Команда Brightvolt Contracts Private Limited в Нью-Дели объединяет инженерный опыт, надежную комплектацию оборудования и внимание к деталям на каждом этапе — от подбора кабелей и автоматов защиты до сдачи объектов MEP.'
+                    : 'Our New Delhi leadership focuses on practical engineering, verified equipment supply across cables, circuit breakers, power conditioning systems, and lighting fixtures, and timely MEP execution.'}
+                </p>
+              </div>
+              <div class="lg:col-span-4 flex lg:justify-end">
+                <a href="#founder" onclick="navigateTo('founder'); return false;" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-[#0B3B60] text-white text-sm font-bold transition-colors">
+                  <span>${isRu ? 'Страница «Основатель»' : 'Explore Founder Page'}</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 12: LATEST NEWS & INDUSTRY INSIGHTS -->
+          <section class="py-16 bg-slate-50 border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#115588]">${isRu ? 'Хроника компании' : 'Latest News & Industry Insights'}</span>
+                  <h2 class="font-display text-3xl font-extrabold text-slate-900 mt-1">${isRu ? 'Новости и события' : 'Announcements & Industry News'}</h2>
+                </div>
+                <a href="#news" onclick="navigateTo('news'); return false;" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-900 text-sm font-bold transition-colors">
+                  <span>${isRu ? 'Все новости' : 'All News Articles'}</span>
+                  <span>→</span>
+                </a>
+              </div>
+
+              <div class="grid md:grid-cols-3 gap-6">
+                ${newsData.map(n => `
+                  <article class="rounded-3xl bg-white border border-slate-200 p-6 flex flex-col justify-between space-y-4 hover:shadow-md transition-all">
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-[11px] font-bold">
+                        <span class="text-[#E51E25]">${isRu ? n.catLabelRu : n.catLabelEn}</span>
+                        <span class="text-slate-400">${n.date}</span>
+                      </div>
+                      <h3 class="font-display text-lg font-extrabold text-slate-900 leading-snug">${isRu ? n.titleRu : n.titleEn}</h3>
+                      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${isRu ? n.excerptRu : n.excerptEn}</p>
+                    </div>
+                    <button type="button" onclick="openArticleModal('${n.id}')" class="text-left text-xs font-bold text-[#115588] hover:text-[#E51E25]">
+                      ${isRu ? 'Читать полностью →' : 'Read Article →'}
+                    </button>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 13: TECHNICAL FAQ ACCORDION -->
+          <section class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+              <div class="text-center space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#F38218]">${isRu ? 'Частые вопросы' : 'Technical & Commercial FAQ'}</span>
+                <h2 class="font-display text-3xl font-extrabold text-slate-900">
+                  ${isRu ? 'Ответы на ключевые вопросы клиентов' : 'Frequently Asked Questions'}
+                </h2>
+              </div>
+
+              <div class="space-y-3">
+                ${faqItems.map((item, idx) => {
+                  const isOpen = appState.openFaqIndex === idx;
+                  return `
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 overflow-hidden">
+                      <button type="button" onclick="toggleHomeFaq(${idx})" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 hover:bg-slate-100/70 transition-colors">
+                        <span>${isRu ? item.qRu : item.qEn}</span>
+                        <span class="text-[#F38218] font-extrabold text-lg shrink-0">${isOpen ? '−' : '+'}</span>
+                      </button>
+                      ${isOpen ? `
+                        <div class="px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed bg-white border-t border-slate-100">
+                          ${isRu ? item.aRu : item.aEn}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 14: FINAL CALL-TO-ACTION & OKHLA PHASE III OFFICE CONTACT BANNER -->
+          <section class="py-14 bg-gradient-to-r from-[#0B3B60] via-[#115588] to-[#07263F] text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+              <div class="space-y-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#F38218]">
+                  ${isRu ? 'Офис в Нью-Дели • 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020' : 'New Delhi Office • 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020'}
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold">
+                  ${isRu ? 'Нужна быстрая консультация или расчет поставки?' : 'Ready to Upgrade Your Electrical & MEP Infrastructure?'}
+                </h2>
+                <p class="text-sm text-blue-100">
+                  ${isRu ? 'Позвоните по номеру +91- 9458772063 / +91- 8800837880 или напишите на info@brightvolt.in.' : 'Call +91- 9458772063 or +91- 8800837880, email info@brightvolt.in, or visit our contact page.'}
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-3 shrink-0">
+                <a href="#contact" onclick="navigateTo('contact'); return false;" class="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#F38218] to-[#E51E25] hover:shadow-lg transition-all">
+                  ${isRu ? 'Связаться с нами' : 'Contact Us Now'}
+                </a>
+                <a href="tel:+919458772063" class="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-white/10 hover:bg-white/20 border border-white/25 transition-all">
+                  +91- 9458772063
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAND 15: FRONT-PAGE INTERACTIVE MAP & DIRECT INQUIRY FORM -->
+          <section id="home-map-contact" class="py-16 sm:py-20 bg-white border-t border-slate-200/90">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-orange-50 text-[#F38218] text-xs font-bold uppercase tracking-wider">
+                    ${isRu ? 'Карта и быстрая заявка • Нью-Дели' : 'Interactive Map & Quick Inquiry • New Delhi'}
+                  </span>
+                  <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                    ${isRu ? 'Посетите офис в Окхла Фаза III или отправьте запрос' : 'Visit Okhla Phase III Office or Send a Direct Inquiry'}
+                  </h2>
+                </div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-600">
+                  +91- 9458772063 • +91- 8800837880 • <span class="text-[#115588] font-bold">info@brightvolt.in</span>
+                </div>
+              </div>
+
+              <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Interactive Okhla Phase III Map & Address Details -->
+                <div class="lg:col-span-6 space-y-5">
+                  <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-4 sm:p-5 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="setHomeMapFocus('office')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${appState.homeMapFocus === 'office' ? 'bg-[#0B3B60] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'}">
+                          ${isRu ? 'Офис Plot 211' : 'Plot 211 HQ'}
+                        </button>
+                        <button type="button" onclick="setHomeMapFocus('metro')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${appState.homeMapFocus === 'metro' ? 'bg-[#115588] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'}">
+                          ${isRu ? 'Метро Okhla NSIC' : 'Okhla NSIC Metro'}
+                        </button>
+                        <button type="button" onclick="setHomeMapFocus('nehru')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${appState.homeMapFocus === 'nehru' ? 'bg-[#F38218] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'}">
+                          ${isRu ? 'Nehru Place Hub' : 'Nehru Place Hub'}
+                        </button>
+                      </div>
+
+                      <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1">
+                        <button type="button" onclick="stepHomeMapZoom(-0.1)" aria-label="Zoom Out Map" class="px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 hover:bg-slate-100">−</button>
+                        <span class="px-2 text-xs font-bold text-[#0B3B60]">${Math.round(appState.homeMapZoom * 100)}%</span>
+                        <button type="button" onclick="stepHomeMapZoom(0.1)" aria-label="Zoom In Map" class="px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 hover:bg-slate-100">+</button>
+                      </div>
+                    </div>
+
+                    <div class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border border-slate-200 bg-[#07263F]">
+                      <div style="transform: scale(${appState.homeMapZoom}); transform-origin: center center; transition: transform 0.25s ease;" class="w-full h-full">
+                        <iframe
+                          title="Brightvolt Contracts Private Limited Okhla Phase III Map"
+                          class="w-full h-full border-0"
+                          loading="lazy"
+                          src="${appState.homeMapFocus === 'metro'
+                            ? 'https://www.openstreetmap.org/export/embed.html?bbox=77.268%2C28.541%2C77.289%2C28.558&layer=mapnik&marker=28.5495%2C77.2785'
+                            : appState.homeMapFocus === 'nehru'
+                              ? 'https://www.openstreetmap.org/export/embed.html?bbox=77.245%2C28.542%2C77.275%2C28.562&layer=mapnik&marker=28.5528%2C77.2591'
+                              : 'https://www.openstreetmap.org/export/embed.html?bbox=77.265%2C28.538%2C77.288%2C28.556&layer=mapnik&marker=28.547%2C77.276'}">
+                        </iframe>
+                      </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
+                      <div class="space-y-0.5">
+                        <div class="font-extrabold text-slate-900">3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020</div>
+                        <div class="text-slate-500 text-xs">${isRu ? 'Юридический адрес: 3rd Floor, Plot no 211, Okhla Phse III, New Delhi -110020' : 'Registered Address: 3rd Floor, Plot no 211, Okhla Phse III, New Delhi -110020'}</div>
+                      </div>
+                      <a href="https://maps.google.com/?q=3rd+Floor,+Plot+no+211,+Okhla+Phase+III,+New+Delhi+110020" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B3B60] hover:bg-[#115588] text-white text-xs font-bold transition-colors">
+                        <span>${isRu ? 'Открыть в картах' : 'Google Maps'}</span>
+                        <span>↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Front-Page Contact & Quotation Form -->
+                <div class="lg:col-span-6 bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
+                  <div class="space-y-1">
+                    <h3 class="font-display text-2xl font-extrabold text-slate-900">
+                      ${isRu ? 'Быстрая заявка на кабели, автоматы, питание или MEP' : 'Quick Engineering & Supply Inquiry'}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600">
+                      ${isRu ? 'Отправьте запрос напрямую в наш офис в Нью-Дели (info@brightvolt.in) и получите код обращения.' : 'Send your specification directly to info@brightvolt.in with instant ticket confirmation.'}
+                    </p>
+                  </div>
+
+                  <form onsubmit="handleHomeInquirySubmit(event)" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">${isRu ? 'Имя и компания *' : 'Name & Organization *'}</label>
+                        <input name="fullName" type="text" required placeholder="${isRu ? 'Ваше имя' : 'Your name / company'}" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm outline-none focus:border-[#115588]" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">${isRu ? 'Телефон или Email *' : 'Phone or Email *'}</label>
+                        <input name="contactInfo" type="text" required placeholder="+91- 9458772063 / email" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm outline-none focus:border-[#115588]" />
+                      </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">${isRu ? 'Направление' : 'Division / Direction'}</label>
+                        <select name="direction" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm outline-none focus:border-[#115588]">
+                          <option value="mep">${isRu ? 'Строительство и системы MEP' : 'Construction and MEP systems'}</option>
+                          <option value="logistics">${isRu ? 'Поставки и логистика' : 'Supply & logistics'}</option>
+                          <option value="consulting">${isRu ? 'Бизнес-консалтинг' : 'Business consulting'}</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">${isRu ? 'Категория продукции' : 'Product / Scope Focus'}</label>
+                        <select name="productFocus" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm outline-none focus:border-[#115588]">
+                          <option value="cables">${isRu ? 'Кабели и проводники' : 'High-Quality Cables'}</option>
+                          <option value="breakers">${isRu ? 'Автоматические выключатели' : 'Circuit Breakers'}</option>
+                          <option value="power">${isRu ? 'Кондиционирование питания' : 'Power Conditioning Systems'}</option>
+                          <option value="lighting">${isRu ? 'Осветительные приборы' : 'Lighting Fixtures'}</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">${isRu ? 'Сообщение или спецификация *' : 'Project / Product Requirements *'}</label>
+                      <textarea name="message" rows="3" required placeholder="${isRu ? 'Укажите параметры кабелей, автоматов, стабилизаторов, светильников или проекта MEP...' : 'Share cable sizes, breaker ratings, power conditioning specs, lighting fixtures, or MEP scope...'}" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm outline-none focus:border-[#115588]"></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <button type="submit" class="px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#F38218] to-[#E51E25] hover:shadow-lg transition-all">
+                        ${isRu ? 'Отправить заявку' : 'Submit Inquiry'}
+                      </button>
+                      <a href="https://wa.me/919458772063?text=Hello%20Brightvolt%20Contracts%20Private%20Limited!" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-700 hover:underline">
+                        WhatsApp: +91- 9458772063 →
+                      </a>
+                    </div>
+                  </form>
+
+                  <div id="home-inquiry-ticket-box" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm space-y-1"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function getShipmentStatus(id) {
+      if (id === 'BV-CIS-3109') {
+        return {
+          id: 'BV-CIS-3109',
+          cargoEn: 'HV Switchgear Panels & Servo Voltage Stabilizers (3x 40ft HC)',
+          cargoRu: 'Ячейки ВН и сервоприводные стабилизаторы напряжения (3x 40ft HC)',
+          statusEn: 'In Transit • Maritime Corridor',
+          statusRu: 'В пути • Морской коридор',
+          origin: 'Okhla Hub → Nhava Sheva',
+          dest: 'Novorossiysk / Moscow',
+          qc: 'IEC & GOST Verified'
+        };
+      }
+      return {
+        id: 'BV-IND-9482',
+        cargoEn: '24 km 3.5C x 300 sq.mm Armored XLPE Cables & ACB Panels',
+        cargoRu: '24 км бронированного кабеля XLPE 3.5x300 мм² и щиты ACB',
+        statusEn: 'Dispatched • On Schedule',
+        statusRu: 'Отгружено • По графику',
+        origin: 'Okhla Phase III, New Delhi',
+        dest: 'MIDC Industrial Zone, Pune',
+        qc: 'BIS & CPRI Certified'
+      };
+    }
+
+    // Data Store for Dynamic Pages & Modals
+    const projectsData = [
+      {
+        id: 'PRJ-01',
+        cat: 'mep',
+        catLabelEn: 'Construction & MEP',
+        catLabelRu: 'Строительство и MEP',
+        titleEn: '11kV/433V Substation & Turnkey MEP for Commercial Complex',
+        titleRu: 'Подстанция 11/433 кВ и системы MEP для коммерческого комплекса',
+        locationEn: 'Okhla & South Delhi NCR',
+        locationRu: 'Окхла и Южный Дели (NCR)',
+        metric: '2,500 kVA Capacity',
+        timeline: '14 Weeks',
+        summaryEn: 'End-to-end HT/LT panel installation, armored XLPE cable laying, earthing grid bonding, and HVAC/lighting integration.',
+        summaryRu: 'Полный цикл монтажа панелей ВН/НН, прокладка бронированных кабелей XLPE, заземление и интеграция ОВиК и освещения.',
+        scopeEn: ['11kV VCB & 433V PCC/MCC panels', 'FRLS & XLPE armored feeder cables', 'APFC harmonic mitigation & LED lighting'],
+        scopeRu: ['Ячейки ВН VCB и щиты НН PCC/MCC', 'Кабели FRLS и бронированные XLPE', 'Компенсация реактивной мощности и LED']
+      },
+      {
+        id: 'PRJ-02',
+        cat: 'logistics',
+        catLabelEn: 'Supply & Logistics',
+        catLabelRu: 'Поставки и логистика',
+        titleEn: 'Bulk Industrial Cables, MCCB Switchgear & Stabilizer Supply',
+        titleRu: 'Поставка промышленных кабелей, выключателей MCCB и стабилизаторов',
+        locationEn: 'Delhi NCR to Maharashtra & CIS',
+        locationRu: 'Из Дели в Махараштру и страны СНГ',
+        metric: '42 km Cable + 180 Breakers',
+        timeline: '6 Weeks Dispatch',
+        summaryEn: 'Coordinated factory inspection, quality certification, and multi-drop dispatch of cables, circuit breakers, and power conditioners.',
+        summaryRu: 'Контроль качества на заводе, сертификация и поэтапная отгрузка кабелей, выключателей и стабилизаторов напряжения.',
+        scopeEn: ['Copper & aluminum armored power cables', 'Selective ACB/MCCB distribution boards', 'Servo stabilizers & industrial high-bay fixtures'],
+        scopeRu: ['Медные и алюминиевые силовые кабели', 'Селективные щиты ACB/MCCB', 'Сервостабилизаторы и светильники high-bay']
+      },
+      {
+        id: 'PRJ-03',
+        cat: 'consulting',
+        catLabelEn: 'Business Consulting',
+        catLabelRu: 'Бизнес-консалтинг',
+        titleEn: 'Power Quality Audit & India–Russia Industrial Trade Advisory',
+        titleRu: 'Энергоаудит и консалтинг по промышленной торговле Индия–Россия',
+        locationEn: 'New Delhi & Eurasian Corridor',
+        locationRu: 'Нью-Дели и Евразийский коридор',
+        metric: '18% Energy Loss Reduction',
+        timeline: '8 Weeks Advisory',
+        summaryEn: 'Technical due diligence, harmonic power conditioning roadmap, vendor qualification, and bilateral supply structuring.',
+        summaryRu: 'Технический аудит, дорожная карта кондиционирования питания, проверка поставщиков и сопровождение поставок.',
+        scopeEn: ['THD & load profile engineering audit', 'BOQ cost optimization & compliance review', 'Bilateral manufacturer & logistics coordination'],
+        scopeRu: ['Аудит гармоник THD и профилей нагрузки', 'Оптимизация сметы BOQ и соответствие нормам', 'Координация производителей и логистики']
+      },
+      {
+        id: 'PRJ-04',
+        cat: 'mep',
+        catLabelEn: 'Construction & MEP',
+        catLabelRu: 'Строительство и MEP',
+        titleEn: 'Clean Power Conditioning & Lighting Retrofit for Logistics Hub',
+        titleRu: 'Стабилизация питания и модернизация освещения логистического хаба',
+        locationEn: 'Gurugram & NCR Industrial Belt',
+        locationRu: 'Гуруграм и промышленный пояс NCR',
+        metric: '99.8% Uptime • 38% Lux Gain',
+        timeline: '9 Weeks',
+        summaryEn: 'Upgraded main distribution feeders, installed voltage conditioners and surge protection, and deployed high-efficiency LED lighting.',
+        summaryRu: 'Модернизированы распределительные линии, установлены стабилизаторы и УЗИП, внедрено энергоэффективное LED-освещение.',
+        scopeEn: ['Voltage conditioning & surge protection', 'Industrial LED high-bay & emergency lighting', 'Zero-shutdown phased changeover'],
+        scopeRu: ['Кондиционирование напряжения и защита от импульсов', 'Промышленные LED-светильники и аварийный свет', 'Поэтапное переключение без остановки']
+      }
+    ];
+
+    const newsData = [
+      {
+        id: 'NWS-01',
+        cat: 'expansion',
+        catLabelEn: 'Operations',
+        catLabelRu: 'Операции',
+        date: 'Dec 2026',
+        titleEn: 'Brightvolt Expands Technical Desk at Okhla Phase III, New Delhi',
+        titleRu: 'Brightvolt расширяет инженерный центр в Окхла Фаза III, Нью-Дели',
+        excerptEn: 'Strengthening turnkey MEP estimation, switchgear specification support, and client coordination from Plot no 211.',
+        excerptRu: 'Усиление сметного отдела MEP, подбора распределительных щитов и поддержки клиентов по адресу Plot no 211.',
+        bodyEn: 'From our office at 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020, Brightvolt Contracts Private Limited has expanded engineering coordination for commercial, industrial, and cross-border supply assignments across cables, circuit breakers, power conditioning systems, and lighting fixtures.',
+        bodyRu: 'Из нашего офиса на 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020 компания Brightvolt Contracts Private Limited расширила инженерную координацию проектов MEP и поставок кабелей, выключателей, систем стабилизации питания и освещения.'
+      },
+      {
+        id: 'NWS-02',
+        cat: 'products',
+        catLabelEn: 'Power Systems',
+        catLabelRu: 'Энергосистемы',
+        date: 'Nov 2026',
+        titleEn: 'High-Efficiency Power Conditioning & Circuit Protection Standards',
+        titleRu: 'Стандарты кондиционирования питания и защиты цепей',
+        excerptEn: 'How clean voltage regulation and selective circuit breakers extend equipment lifespan in modern facilities.',
+        excerptRu: 'Как точная стабилизация напряжения и селективная защита продлевают ресурс оборудования на современных объектах.',
+        bodyEn: 'Voltage fluctuations and harmonics can degrade sensitive drives, transformers, and lighting ballasts. Our engineering team pairs compliant cables and selective circuit breakers with tailored power conditioning systems to ensure dependable operation.',
+        bodyRu: 'Колебания напряжения и гармоники снижают ресурс приводов, трансформаторов и осветительного оборудования. Наши инженеры подбирают сертифицированные кабели, автоматы защиты и системы стабилизации питания.'
+      },
+      {
+        id: 'NWS-03',
+        cat: 'trade',
+        catLabelEn: 'Supply & Trade',
+        catLabelRu: 'Поставки и торговля',
+        date: 'Oct 2026',
+        titleEn: 'Streamlined Bilingual Support (EN / RU) for Industrial Partners',
+        titleRu: 'Двуязычная поддержка (EN / RU) для промышленных партнеров',
+        excerptEn: 'Seamless technical documentation, logistics coordination, and instant inquiry responses for Indian and Russian-speaking teams.',
+        excerptRu: 'Удобная техническая коммуникация, координация логистики и быстрые ответы для команд на английском и русском языках.',
+        bodyEn: 'To support seamless communication across engineering and trade engagements, Brightvolt provides English and Russian interface support alongside direct phone lines (+91- 9458772063 / +91- 8800837880) and email (info@brightvolt.in).',
+        bodyRu: 'Для удобного взаимодействия по инженерным и торговым проектам Brightvolt поддерживает переключение языков EN/RU, прямые телефоны (+91- 9458772063 / +91- 8800837880) и почту info@brightvolt.in.'
+      }
+    ];
+
+    // Stand-alone Page Renderers
+    function renderMepPage() {
+      const isRu = appState.lang === 'ru';
+      const baseRates = { commercial: 280, industrial: 360, healthcare: 440 };
+      const scopeMult = { full_mep: 1.0, ht_lt_only: 0.65, power_lighting: 0.48 };
+      const rate = (baseRates[appState.boqFacility] || 280) * (scopeMult[appState.boqScope] || 1.0);
+      const estInr = Math.round(appState.boqArea * rate);
+      const formattedInr = '₹' + estInr.toLocaleString('en-IN');
+
+      return `
+        <div class="page-transition py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="rounded-3xl bg-gradient-to-r from-[#0B3B60] to-[#115588] p-8 sm:p-10 text-white shadow-xl">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="space-y-2 max-w-3xl">
+                  <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-[#F38218] text-xs font-bold uppercase tracking-wider">
+                    ${isRu ? 'Направление 01 • Строительство и системы MEP' : 'Direction 01 • Construction and MEP Systems'}
+                  </span>
+                  <h1 class="font-display text-3xl sm:text-4xl font-extrabold">
+                    ${isRu ? 'Электромонтаж, ОВиК, противопожарные системы и калькулятор сметы' : 'Electrical Contracting, MEP Systems & Interactive BOQ Estimator'}
+                  </h1>
+                  <p class="text-sm sm:text-base text-blue-100 leading-relaxed">
+                    ${isRu
+                      ? 'Выполняем под ключ распределительные сети, щитовое оборудование, прокладку кабелей, кондиционирование питания и освещение в соответствии с нормами безопасности.'
+                      : 'Delivering turnkey electrical distribution, switchgear, cable trays, HVAC/MEP integration, power conditioning, and lighting fixtures engineered for reliability.'}
+                  </p>
+                </div>
+                <a href="#home" onclick="navigateTo('home'); return false;" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold transition-colors">
+                  ← ${isRu ? 'На главную' : 'Back to Home'}
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Live BOQ & Quote Estimator -->
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
+                <h2 class="font-display text-2xl font-extrabold text-slate-900">
+                  ${isRu ? 'Интерактивный калькулятор предварительной сметы (BOQ)' : 'Live MEP & Electrical BOQ Estimator'}
+                </h2>
+
+                <div>
+                  <div class="flex justify-between text-sm font-bold text-slate-700 mb-2">
+                    <label for="boq-area-range">${isRu ? 'Площадь объекта (кв. фут)' : 'Facility Area (Sq. Ft.)'}</label>
+                    <span class="text-[#115588] font-extrabold">${Number(appState.boqArea).toLocaleString()} sq. ft.</span>
+                  </div>
+                  <input id="boq-area-range" type="range" min="5000" max="150000" step="2500" value="${appState.boqArea}"
+                    oninput="appState.boqArea = Number(this.value); renderCurrentRoute(false);"
+                    class="w-full accent-[#F38218] cursor-pointer" />
+                </div>
+
+                <div>
+                  <div class="text-sm font-bold text-slate-700 mb-2">${isRu ? 'Тип объекта' : 'Facility Category'}</div>
+                  <div class="grid sm:grid-cols-3 gap-3">
+                    ${[
+                      { id: 'commercial', en: 'Commercial / Office', ru: 'Коммерческий / Офис' },
+                      { id: 'industrial', en: 'Industrial / Plant', ru: 'Производство / Завод' },
+                      { id: 'healthcare', en: 'Hospital / Critical', ru: 'Медцентр / Критичный' }
+                    ].map(f => `
+                      <button type="button" onclick="appState.boqFacility = '${f.id}'; renderCurrentRoute(false);"
+                        class="p-3 rounded-xl border text-xs sm:text-sm font-bold transition-all ${appState.boqFacility === f.id ? 'border-[#F38218] bg-orange-50 text-[#E51E25]' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                        ${isRu ? f.ru : f.en}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div>
+                  <div class="text-sm font-bold text-slate-700 mb-2">${isRu ? 'Объем работ' : 'Engineering Scope'}</div>
+                  <div class="grid sm:grid-cols-3 gap-3">
+                    ${[
+                      { id: 'full_mep', en: 'Complete MEP + Lighting', ru: 'Полный MEP + Свет' },
+                      { id: 'ht_lt_only', en: 'HT/LT Panels & Cables', ru: 'Щиты ВН/НН и Кабели' },
+                      { id: 'power_lighting', en: 'Power Conditioning & LED', ru: 'Стабилизация и LED' }
+                    ].map(s => `
+                      <button type="button" onclick="appState.boqScope = '${s.id}'; renderCurrentRoute(false);"
+                        class="p-3 rounded-xl border text-xs sm:text-sm font-bold transition-all ${appState.boqScope === s.id ? 'border-[#115588] bg-blue-50 text-[#115588]' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                        ${isRu ? s.ru : s.en}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 bg-[#07263F] text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#F38218]">
+                  ${isRu ? 'Ориентировочный бюджет' : 'Estimated Indicative Budget'}
+                </div>
+                <div class="text-3xl sm:text-4xl font-extrabold text-white">${formattedInr}</div>
+                <p class="text-xs text-blue-200 leading-relaxed">
+                  ${isRu
+                    ? 'Предварительный расчет включает кабельные линии, автоматические выключатели, системы стабилизации питания и осветительные приборы. Точная спецификация формируется после обследования.'
+                    : 'Indicative estimate covering cables, circuit breakers, power conditioning systems, and lighting fixtures. Final BOQ is issued after technical site review.'}
+                </p>
+                <div class="pt-4 border-t border-white/15 space-y-2 text-xs text-blue-100">
+                  <div>• ${isRu ? 'Офис: 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020' : 'Office: 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020'}</div>
+                  <div>• ${isRu ? 'Прямой контакт: +91- 9458772063 / info@brightvolt.in' : 'Direct Desk: +91- 9458772063 / info@brightvolt.in'}</div>
+                </div>
+                <a href="#contact" onclick="navigateTo('contact'); return false;" class="block w-full text-center py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#F38218] to-[#E51E25] hover:shadow-lg transition-all">
+                  ${isRu ? 'Запросить официальное КП' : 'Request Formal BOQ Quote'}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLogisticsPage() {
+      const isRu = appState.lang === 'ru';
+      const shipment = getShipmentStatus(appState.shipmentId);
+
+      return `
+        <div class="page-transition py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="rounded-3xl bg-gradient-to-r from-[#115588] to-[#0B3B60] p-8 sm:p-10 text-white shadow-xl flex flex-wrap items-center justify-between gap-4">
+              <div class="space-y-2 max-w-3xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                  ${isRu ? 'Направление 02 • Поставки и логистика' : 'Direction 02 • Supply & Logistics'}
+                </span>
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold">
+                  ${isRu ? 'Поставки кабелей, выключателей, стабилизаторов и светильников' : 'Industrial Cables, Circuit Breakers, Power Conditioning & Lighting Supply'}
+                </h1>
+                <p class="text-sm sm:text-base text-blue-100">
+                  ${isRu ? 'Сертифицированное оборудование и надежная логистика по Индии и международным маршрутам.' : 'Verified electrical equipment supply and multi-modal freight coordination from New Delhi.'}
+                </p>
+              </div>
+              <a href="#home" onclick="navigateTo('home'); return false;" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold transition-colors">
+                ← ${isRu ? 'На главную' : 'Back to Home'}
+              </a>
+            </div>
+
+            <!-- Equipment Catalog Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${[
+                { nameEn: 'Power & Control Cables', nameRu: 'Силовые и контрольные кабели', specEn: 'XLPE, FRLS, Armored Copper & Alu', specRu: 'XLPE, FRLS, броня медь/алюминий' },
+                { nameEn: 'Circuit Breakers', nameRu: 'Автоматические выключатели', specEn: 'ACB, MCCB, MCB & RCBO Panels', specRu: 'Щиты ACB, MCCB, MCB и RCBO' },
+                { nameEn: 'Power Conditioning', nameRu: 'Кондиционирование питания', specEn: 'Voltage Stabilizers, APFC & Filters', specRu: 'Стабилизаторы, APFC и фильтры' },
+                { nameEn: 'Lighting Fixtures', nameRu: 'Осветительные приборы', specEn: 'Industrial High-Bay & Architectural LED', specRu: 'Промышленный и архитектурный LED' }
+              ].map(item => `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
+                  <h3 class="font-display font-extrabold text-lg text-slate-900">${isRu ? item.nameRu : item.nameEn}</h3>
+                  <p class="text-xs sm:text-sm text-slate-600">${isRu ? item.specRu : item.specEn}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Interactive Dispatch & Shipment Tracker -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 class="font-display text-2xl font-extrabold text-slate-900">
+                    ${isRu ? 'Мониторинг отгрузок и поставок' : 'Live Dispatch & Shipment Tracker'}
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500">
+                    ${isRu ? 'Выберите партию для просмотра статуса доставки' : 'Select a dispatch reference to inspect routing and quality verification'}
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="appState.shipmentId = 'BV-IND-9482'; renderCurrentRoute(false);"
+                    class="px-4 py-2 rounded-xl text-xs font-bold ${appState.shipmentId === 'BV-IND-9482' ? 'bg-[#0B3B60] text-white' : 'bg-slate-100 text-slate-700'}">
+                    BV-IND-9482 (India)
+                  </button>
+                  <button type="button" onclick="appState.shipmentId = 'BV-CIS-3109'; renderCurrentRoute(false);"
+                    class="px-4 py-2 rounded-xl text-xs font-bold ${appState.shipmentId === 'BV-CIS-3109' ? 'bg-[#F38218] text-white' : 'bg-slate-100 text-slate-700'}">
+                    BV-CIS-3109 (India–CIS)
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200 text-sm">
+                <div>
+                  <div class="text-xs text-slate-400">${isRu ? 'Статус' : 'Status'}</div>
+                  <div class="font-extrabold text-emerald-700 mt-0.5">${isRu ? shipment.statusRu : shipment.statusEn}</div>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400">${isRu ? 'Груз' : 'Cargo Manifest'}</div>
+                  <div class="font-bold text-slate-900 mt-0.5">${isRu ? shipment.cargoRu : shipment.cargoEn}</div>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400">${isRu ? 'Маршрут' : 'Route'}</div>
+                  <div class="font-bold text-slate-900 mt-0.5">${shipment.origin} → ${shipment.dest}</div>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400">${isRu ? 'Сертификация' : 'Quality Check'}</div>
+                  <div class="font-bold text-[#115588] mt-0.5">${shipment.qc}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderConsultingPage() {
+      const isRu = appState.lang === 'ru';
+      return `
+        <div class="page-transition py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="rounded-3xl bg-gradient-to-r from-[#0B3B60] via-[#115588] to-[#07263F] p-8 sm:p-10 text-white shadow-xl flex flex-wrap items-center justify-between gap-4">
+              <div class="space-y-2 max-w-3xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-[#F38218] text-xs font-bold uppercase tracking-wider">
+                  ${isRu ? 'Направление 03 • Бизнес-консалтинг' : 'Direction 03 • Business Consulting'}
+                </span>
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold">
+                  ${isRu ? 'EPC-консалтинг, энергоаудит и международные поставки' : 'EPC Advisory, Energy Audits & Bilateral Industrial Consulting'}
+                </h1>
+                <p class="text-sm sm:text-base text-blue-100">
+                  ${isRu ? 'Помогаем заказчикам оптимизировать электроснабжение, сокращать потери и выстраивать надежные цепочки поставок.' : 'Helping enterprises optimize electrical reliability, reduce energy losses, and structure dependable equipment supply.'}
+                </p>
+              </div>
+              <a href="#home" onclick="navigateTo('home'); return false;" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold transition-colors">
+                ← ${isRu ? 'На главную' : 'Back to Home'}
+              </a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              ${[
+                {
+                  titleEn: 'Power Quality & Load Audits',
+                  titleRu: 'Энергоаудит и анализ нагрузок',
+                  descEn: 'Detailed evaluation of voltage stability, harmonics, transformer loading, and breaker selectivity.',
+                  descRu: 'Детальный анализ стабильности напряжения, гармоник, загрузки трансформаторов и селективности защиты.'
+                },
+                {
+                  titleEn: 'Turnkey EPC & Vendor Advisory',
+                  titleRu: 'EPC-сопровождение и выбор поставщиков',
+                  descEn: 'Technical specifications, cost-benefit modeling, and factory quality verification for cables, breakers, and lighting.',
+                  descRu: 'Технические спецификации, расчет эффективности и проверка качества кабелей, автоматов и освещения.'
+                },
+                {
+                  titleEn: 'India–Russia Trade & Logistics',
+                  titleRu: 'Торговля и логистика Индия–Россия',
+                  descEn: 'Bilateral commercial coordination, documentation alignment, and dispatch planning from New Delhi.',
+                  descRu: 'Координация коммерческих поставок, документальное сопровождение и логистика из Нью-Дели.'
+                }
+              ].map(c => `
+                <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm space-y-3">
+                  <h3 class="font-display text-xl font-extrabold text-slate-900">${isRu ? c.titleRu : c.titleEn}</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">${isRu ? c.descRu : c.descEn}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProjectsPage() {
+      const isRu = appState.lang === 'ru';
+      const query = appState.projectSearch.trim().toLowerCase();
+      const filtered = projectsData.filter(p => {
+        const matchesCat = appState.projectFilter === 'all' || p.cat === appState.projectFilter;
+        const text = `${p.titleEn} ${p.titleRu} ${p.locationEn} ${p.locationRu} ${p.summaryEn} ${p.summaryRu}`.toLowerCase();
+        return matchesCat && (!query || text.includes(query));
+      });
+
+      return `
+        <div class="page-transition py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#F38218]">${isRu ? 'Портфолио объектов' : 'Dynamic Project Portfolio'}</span>
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+                  ${isRu ? 'Проекты MEP, поставок и консалтинга' : 'Engineering, Supply & Consulting Projects'}
+                </h1>
+              </div>
+              <a href="#home" onclick="navigateTo('home'); return false;" class="px-4 py-2.5 rounded-xl bg-slate-200/70 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold">
+                ← ${isRu ? 'На главную' : 'Back to Home'}
+              </a>
+            </div>
+
+            <!-- Filter Tabs & Search -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-2">
+                ${[
+                  { id: 'all', en: 'All Projects', ru: 'Все проекты' },
+                  { id: 'mep', en: 'Construction & MEP', ru: 'Строительство и MEP' },
+                  { id: 'logistics', en: 'Supply & Logistics', ru: 'Поставки и логистика' },
+                  { id: 'consulting', en: 'Business Consulting', ru: 'Бизнес-консалтинг' }
+                ].map(t => `
+                  <button type="button" onclick="setProjectFilter('${t.id}')"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${appState.projectFilter === t.id ? 'bg-[#0B3B60] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                    ${isRu ? t.ru : t.en}
+                  </button>
+                `).join('')}
+              </div>
+              <input type="text" value="${appState.projectSearch}" oninput="setProjectSearch(this.value)"
+                placeholder="${isRu ? 'Поиск проектов...' : 'Search projects by keyword or city...'}"
+                class="px-4 py-2 rounded-xl bg-slate-100 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-[#115588] md:w-72" />
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              ${filtered.length ? filtered.map(p => `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                  <div>
+                    <div class="flex items-center justify-between text-xs font-bold">
+                      <span class="px-3 py-1 rounded-full bg-orange-50 text-[#F38218]">${isRu ? p.catLabelRu : p.catLabelEn}</span>
+                      <span class="text-slate-500">${p.metric}</span>
+                    </div>
+                    <h2 class="font-display text-xl font-extrabold text-slate-900 mt-3">${isRu ? p.titleRu : p.titleEn}</h2>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">${isRu ? p.summaryRu : p.summaryEn}</p>
+                  </div>
+                  <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-500">${isRu ? p.locationRu : p.locationEn}</span>
+                    <button type="button" onclick="openCaseStudyModal('${p.id}')" class="px-4 py-2 rounded-xl bg-[#0B3B60] hover:bg-[#115588] text-white text-xs font-bold transition-colors">
+                      ${isRu ? 'Открыть кейс' : 'View Case Study'}
+                    </button>
+                  </div>
+                </div>
+              `).join('') : `
+                <div class="md:col-span-2 bg-white rounded-2xl p-10 text-center border border-slate-200 text-slate-500 text-sm">
+                  ${isRu ? 'Проекты по заданному фильтру не найдены.' : 'No matching projects found for the selected filter.'}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFounderPage() {
+      const isRu = appState.lang === 'ru';
+      return `
+        <div class="page-transition py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-4">
+                <div class="rounded-2xl bg-gradient-to-br from-[#0B3B60] to-[#115588] p-8 text-white space-y-4">
+                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#F38218] to-[#E51E25] flex items-center justify-center font-display text-2xl font-extrabold shadow-lg">
+                    BV
+                  </div>
+                  <div>
+                    <div class="text-xs uppercase tracking-wider text-amber-300 font-bold">${isRu ? 'Руководство' : 'Leadership & Vision'}</div>
+                    <h1 class="font-display text-2xl font-extrabold mt-1">Brightvolt Contracts Private Limited</h1>
+                  </div>
+                  <p class="text-xs text-blue-100 leading-relaxed">
+                    ${isRu ? 'Штаб-квартира: 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020' : 'Headquartered at 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020'}
+                  </p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-8 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#F38218]">${isRu ? 'Основатель и стратегия' : 'Founder Vision & Engineering Ethos'}</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  ${isRu ? 'Надежная электротехника, честные сроки и инженерная ответственность' : 'Built on Reliable Electrical Engineering, Transparency & Execution'}
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  ${isRu
+                    ? 'Brightvolt Contracts Private Limited основана с целью объединить профессиональное электротехническое проектирование и монтаж MEP с надежными поставками кабелей, автоматических выключателей, систем кондиционирования питания и осветительных приборов.'
+                    : 'Brightvolt Contracts Private Limited was established to unite disciplined electrical and MEP engineering with dependable supply of cables, circuit breakers, power conditioning systems, and lighting fixtures.'}
+                </p>
+                <div class="grid sm:grid-cols-3 gap-4 pt-2">
+                  <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div class="font-extrabold text-[#0B3B60] text-lg">Quality First</div>
+                    <div class="text-xs text-slate-600 mt-1">${isRu ? 'Проверенные компоненты и стандарты' : 'Tested components & compliant installations'}</div>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div class="font-extrabold text-[#F38218] text-lg">Client Trust</div>
+                    <div class="text-xs text-slate-600 mt-1">${isRu ? 'Прозрачная коммуникация и поддержка' : 'Direct engineering desk & responsive support'}</div>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div class="font-extrabold text-[#E51E25] text-lg">Global Reach</div>
+                    <div class="text-xs text-slate-600 mt-1">${isRu ? 'Проекты в Индии и международные связи' : 'New Delhi hub serving India & international trade'}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNewsPage() {
+      const isRu = appState.lang === 'ru';
+      const q = appState.newsSearch.trim().toLowerCase();
+      const filtered = newsData.filter(n => {
+        const catOk = appState.newsFilter === 'all' || n.cat === appState.newsFilter;
+        const txt = `${n.titleEn} ${n.titleRu} ${n.excerptEn} ${n.excerptRu}`.toLowerCase();
+        return catOk && (!q || txt.includes(q));
+      });
+
+      return `
+        <div class="page-transition py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#115588]">${isRu ? 'Новости компании' : 'Dynamic Newsroom'}</span>
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+                  ${isRu ? 'Новости, технологии и события' : 'Latest News & Industry Updates'}
+                </h1>
+              </div>
+              <a href="#home" onclick="navigateTo('home'); return false;" class="px-4 py-2.5 rounded-xl bg-slate-200/70 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold">
+                ← ${isRu ? 'На главную' : 'Back to Home'}
+              </a>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-2">
+                ${[
+                  { id: 'all', en: 'All News', ru: 'Все новости' },
+                  { id: 'expansion', en: 'Operations', ru: 'Операции' },
+                  { id: 'products', en: 'Power Systems', ru: 'Энергосистемы' },
+                  { id: 'trade', en: 'Supply & Trade', ru: 'Поставки и торговля' }
+                ].map(t => `
+                  <button type="button" onclick="setNewsFilter('${t.id}')"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${appState.newsFilter === t.id ? 'bg-[#0B3B60] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                    ${isRu ? t.ru : t.en}
+                  </button>
+                `).join('')}
+              </div>
+              <input type="text" value="${appState.newsSearch}" oninput="setNewsSearch(this.value)"
+                placeholder="${isRu ? 'Поиск новостей...' : 'Search news articles...'}"
+                class="px-4 py-2 rounded-xl bg-slate-100 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-[#115588] md:w-72" />
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              ${filtered.map(n => `
+                <article class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                      <span class="text-[#E51E25]">${isRu ? n.catLabelRu : n.catLabelEn}</span>
+                      <span class="text-slate-400">${n.date}</span>
+                    </div>
+                    <h2 class="font-display text-lg font-extrabold text-slate-900">${isRu ? n.titleRu : n.titleEn}</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">${isRu ? n.excerptRu : n.excerptEn}</p>
+                  </div>
+                  <button type="button" onclick="openArticleModal('${n.id}')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-[#0B3B60] hover:text-white text-slate-800 text-xs font-bold transition-colors self-start">
+                    ${isRu ? 'Читать полностью' : 'Read Full Article'}
+                  </button>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContactPage() {
+      const isRu = appState.lang === 'ru';
+      return `
+        <div class="page-transition py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#F38218]">${isRu ? 'Свяжитесь с нами' : 'Get in Touch'}</span>
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">
+                  Brightvolt Contracts Private Limited
+                </h1>
+              </div>
+              <a href="#home" onclick="navigateTo('home'); return false;" class="px-4 py-2.5 rounded-xl bg-slate-200/70 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold">
+                ← ${isRu ? 'На главную' : 'Back to Home'}
+              </a>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+              <!-- Contact Cards & Addresses -->
+              <div class="lg:col-span-5 space-y-5">
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#115588]">${isRu ? 'Офис в Нью-Дели' : 'Office Address'}</div>
+                    <p class="text-sm font-semibold text-slate-800 mt-1">3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020</p>
+                  </div>
+                  <div class="pt-3 border-t border-slate-100">
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#F38218]">${isRu ? 'Юридический адрес' : 'Registered Address'}</div>
+                    <p class="text-sm font-semibold text-slate-800 mt-1">3rd Floor, Plot no 211, Okhla Phse III, New Delhi -110020</p>
+                  </div>
+                  <div class="pt-3 border-t border-slate-100 space-y-1.5 text-sm">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">${isRu ? 'Телефоны и Email' : 'Phone & Email'}</div>
+                    <div>Phone: <a href="tel:+919458772063" class="font-bold text-[#0B3B60] hover:text-[#E51E25]">+91- 9458772063</a></div>
+                    <div>Phone: <a href="tel:+918800837880" class="font-bold text-[#0B3B60] hover:text-[#E51E25]">+91- 8800837880</a></div>
+                    <div>Email: <a href="mailto:info@brightvolt.in" class="font-bold text-[#115588] hover:underline">info@brightvolt.in</a></div>
+                  </div>
+                  <div class="pt-3 flex flex-wrap gap-3">
+                    <a href="https://wa.me/919458772063?text=Hello%20Brightvolt%20Contracts%20Private%20Limited!" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">
+                      WhatsApp (+91-9458772063)
+                    </a>
+                    <a href="tel:+919458772063" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-[#0B3B60] hover:bg-[#115588] text-white text-xs font-bold transition-colors">
+                      ${isRu ? 'Позвонить сейчас' : 'Call Direct'}
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Interactive Map Preview Card -->
+                <div class="rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+                  <iframe
+                    title="Okhla Phase III New Delhi Location"
+                    class="w-full h-56 border-0"
+                    loading="lazy"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=77.265%2C28.538%2C77.288%2C28.556&layer=mapnik&marker=28.547%2C77.276">
+                  </iframe>
+                  <div class="px-4 py-2.5 text-xs text-slate-500 bg-slate-50 flex items-center justify-between">
+                    <span>Okhla Phase III, New Delhi - 110020</span>
+                    <a href="https://maps.google.com/?q=3rd+Floor,+Plot+no+211,+Okhla+Phase+III,+New+Delhi+110020" target="_blank" rel="noopener noreferrer" class="font-bold text-[#115588] hover:underline">Google Maps →</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Inquiry Form -->
+              <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div>
+                  <h2 class="font-display text-2xl font-extrabold text-slate-900">
+                    ${isRu ? 'Отправить запрос или заявку на расчет' : 'Send a Project or Supply Inquiry'}
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                    ${isRu ? 'Укажите ваши требования по кабелям, выключателям, системам питания, освещению или MEP.' : 'Share your requirements for cables, circuit breakers, power conditioning systems, lighting fixtures, or MEP contracts.'}
+                  </p>
+                </div>
+
+                <form onsubmit="handleProjectInquirySubmit(event)" class="space-y-4">
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">${isRu ? 'Ваше имя *' : 'Full Name *'}</label>
+                      <input name="fullName" type="text" required placeholder="${isRu ? 'Введите имя' : 'Your name'}" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none focus:border-[#115588]" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">${isRu ? 'Телефон или Email *' : 'Phone or Email *'}</label>
+                      <input name="contactInfo" type="text" required placeholder="+91-... / name@company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none focus:border-[#115588]" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">${isRu ? 'Направление' : 'Direction / Solution'}</label>
+                    <select name="direction" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none focus:border-[#115588]">
+                      <option value="mep">${isRu ? 'Строительство и системы MEP' : 'Construction and MEP systems'}</option>
+                      <option value="logistics">${isRu ? 'Поставки и логистика (кабели, автоматы, свет)' : 'Supply & logistics (cables, breakers, power, lighting)'}</option>
+                      <option value="consulting">${isRu ? 'Бизнес-консалтинг' : 'Business consulting'}</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">${isRu ? 'Детали запроса *' : 'Project / Product Details *'}</label>
+                    <textarea name="message" rows="4" required placeholder="${isRu ? 'Опишите спецификацию, объем или сроки...' : 'Describe cable sizes, breaker ratings, power conditioning, lighting, or MEP scope...'}" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm outline-none focus:border-[#115588]"></textarea>
+                  </div>
+
+                  <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#F38218] to-[#E51E25] hover:shadow-lg transition-all">
+                    ${isRu ? 'Отправить запрос' : 'Submit Inquiry'}
+                  </button>
+                </form>
+
+                <div id="inquiry-ticket-box" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm space-y-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // BILINGUAL LANGUAGE CONVERTER (EN & RU)
+    // =========================================================================
+
+    function setLanguage(lang) {
+      appState.lang = lang === 'ru' ? 'ru' : 'en';
+      const isRu = appState.lang === 'ru';
+
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnRu = document.getElementById('btn-lang-ru');
+      if (isRu) {
+        btnRu.className = "px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-gradient-to-r from-[#F38218] to-[#E51E25] text-white shadow-sm flex items-center gap-1";
+        btnEn.className = "px-2.5 py-1 rounded-full text-xs font-bold transition-all text-blue-200 hover:text-white flex items-center gap-1";
+      } else {
+        btnEn.className = "px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-gradient-to-r from-[#F38218] to-[#E51E25] text-white shadow-sm flex items-center gap-1";
+        btnRu.className = "px-2.5 py-1 rounded-full text-xs font-bold transition-all text-blue-200 hover:text-white flex items-center gap-1";
+      }
+
+      // Update Header & Persistent UI Labels
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText('top-location-label', isRu ? 'Окхла Фаза III, Нью-Дели - 110020' : 'Okhla Phase III, New Delhi - 110020');
+      setText('nav-home', isRu ? 'Главная' : 'Home');
+      setText('nav-directions-label', isRu ? 'Направления' : 'Directions');
+      setText('sub-mep-title', isRu ? 'Строительство и инженерные системы (MEP)' : 'Construction and MEP systems');
+      setText('sub-mep-desc', isRu ? 'Электромонтаж ВН/НН, ОВиК и калькулятор сметы' : 'HT/LT electrical contracting, HVAC & BOQ estimator');
+      setText('sub-log-title', isRu ? 'Поставки и логистика' : 'Supply & logistics');
+      setText('sub-log-desc', isRu ? 'Кабели, щиты, трекинг и логистика Индия–СНГ' : 'Cables, switchgear, tracking & India-CIS freight');
+      setText('sub-con-title', isRu ? 'Бизнес-консалтинг' : 'Business consulting');
+      setText('sub-con-desc', isRu ? 'EPC-консалтинг, энергоаудит и торговля' : 'EPC advisory, energy audits & Indo-Russian trade');
+      setText('nav-projects', isRu ? 'Проекты' : 'Projects');
+      setText('nav-founder', isRu ? 'Основатель' : 'Founder');
+      setText('nav-news', isRu ? 'Новости' : 'News');
+      setText('nav-contact', isRu ? 'Контакты' : 'Contact');
+      setText('cta-get-in-touch', isRu ? 'Связаться' : 'Get in touch');
+
+      // Mobile Nav Labels
+      setText('mob-home', isRu ? 'Главная' : 'Home');
+      setText('mob-directions', isRu ? 'Направления' : 'Directions');
+      setText('mob-mep', isRu ? 'Строительство и инженерные системы (MEP)' : 'Construction and MEP systems');
+      setText('mob-log', isRu ? 'Поставки и логистика' : 'Supply & logistics');
+      setText('mob-con', isRu ? 'Бизнес-консалтинг' : 'Business consulting');
+      setText('mob-projects', isRu ? 'Проекты' : 'Projects');
+      setText('mob-founder', isRu ? 'Основатель' : 'Founder');
+      setText('mob-news', isRu ? 'Новости' : 'News');
+      setText('mob-contact', isRu ? 'Контакты' : 'Contact');
+      setText('mob-cta', isRu ? 'Связаться' : 'Get in touch');
+
+      // Global About Us Strip
+      setText('global-about-badge', isRu ? 'О компании • Brightvolt Contracts Private Limited' : 'About Us • Brightvolt Contracts Private Limited');
+      setText('global-about-copy', isRu
+        ? 'Ведущая инжиниринговая компания в Нью-Дели, специализирующаяся на передовых электротехнических решениях. Мы поставляем высококачественные кабели, автоматические выключатели, системы кондиционирования электропитания и осветительные приборы. Доверьтесь нашим экспертам, чтобы оснастить ваш объект надежной и эффективной продукцией. Свяжитесь с нами сегодня!'
+        : 'Premier engineering firm in New Delhi specializing in exceptional electrical solutions. We provide high-quality cables, circuit breakers, power conditioning systems, and lighting fixtures. Trust our experts to enhance your space with reliable and efficient products. Contact us today!'
+      );
+      setText('global-about-btn', isRu ? 'Свяжитесь с нами сегодня' : 'Contact Us Today');
+
+      // Footer Labels
+      setText('footer-office-addr', isRu
+        ? 'Свяжитесь с нами: 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020'
+        : 'Get in touch: 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020'
+      );
+      setText('footer-reg-addr', isRu
+        ? 'Юридический адрес: 3rd Floor, Plot no 211, Okhla Phse III, New Delhi -110020'
+        : 'Registered Address: 3rd Floor, Plot no 211, Okhla Phse III, New Delhi -110020'
+      );
+      setText('footer-pages-title', isRu ? 'Страницы и направления' : 'Pages & Directions');
+      setText('f-link-home', isRu ? 'Главная' : 'Home');
+      setText('f-link-mep', isRu ? 'Строительство и MEP' : 'Construction & MEP');
+      setText('f-link-log', isRu ? 'Поставки и логистика' : 'Supply & logistics');
+      setText('f-link-con', isRu ? 'Бизнес-консалтинг' : 'Business consulting');
+      setText('f-link-proj', isRu ? 'Проекты' : 'Projects');
+      setText('f-link-fnd', isRu ? 'Основатель' : 'Founder');
+      setText('f-link-news', isRu ? 'Новости' : 'News');
+      setText('f-link-cnt', isRu ? 'Контакты' : 'Contact');
+      setText('footer-legal-heading', isRu ? 'Правовая информация' : 'Compliance & Legal');
+      setText('f-legal-btn', isRu ? 'Юридическое уведомление' : 'Legal Notice');
+      setText('f-privacy-btn', isRu ? 'Конфиденциальность' : 'Privacy');
+      setText('modal-close-btn', isRu ? 'Закрыть' : 'Close');
+
+      // Left Corner Q&A & Right Corner Call Label
+      setText('ask-btn-title', isRu ? 'Задать вопрос' : 'Ask a question');
+      setText('ask-btn-sub', isRu ? 'онлайн · мгновенные ответы' : 'online · instant answers');
+      setText('qa-title', isRu ? 'Онлайн-помощник Brightvolt' : 'Brightvolt Instant Assistant');
+      setText('qa-sub', isRu ? 'онлайн · мгновенные ответы' : 'online · instant answers');
+      setText('qa-chip-1', isRu ? 'Кабели и автоматы' : 'Cables & Breakers');
+      setText('qa-chip-2', isRu ? 'MEP и смета' : 'MEP & Quote');
+      setText('qa-chip-3', isRu ? 'Офис в Дели' : 'Delhi Office');
+      setText('float-call-label', isRu ? 'Позвонить +91-8800837880' : 'Call +91-8800837880');
+
+      const qaInput = document.getElementById('qa-input');
+      if (qaInput) {
+        qaInput.placeholder = isRu ? 'Введите ваш вопрос...' : 'Type your question...';
+      }
+
+      // Re-render current active page in selected language & refresh chat welcome
+      renderCurrentRoute(false);
+      initQaWelcome(true);
+    }
+
+    // =========================================================================
+    // MOBILE MENU & INSTANT Q&A WIDGET LOGIC
+    // =========================================================================
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    let qaInitialized = false;
+    function toggleQaWidget() {
+      const box = document.getElementById('qa-widget-box');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        initQaWelcome(false);
+        setTimeout(() => document.getElementById('qa-input').focus(), 100);
+      }
+    }
+
+    function initQaWelcome(resetIfExists) {
+      const container = document.getElementById('qa-messages');
+      if (!container) return;
+      if (qaInitialized && !resetIfExists) return;
+      qaInitialized = true;
+      container.innerHTML = '';
+      const welcome = appState.lang === 'ru'
+        ? 'Здравствуйте! Я онлайн-помощник Brightvolt Contracts Private Limited. Спрашивайте о кабелях, выключателях, системах питания, освещении, проектах MEP или нашем офисе в Нью-Дели.'
+        : 'Hello! Welcome to Brightvolt Contracts Private Limited. Ask me about our cables, circuit breakers, power conditioning systems, lighting fixtures, MEP projects, or our New Delhi office.';
+      appendQaMessage(welcome, false);
+    }
+
+    function appendQaMessage(text, isUser) {
+      const container = document.getElementById('qa-messages');
+      if (!container) return;
+      const bubble = document.createElement('div');
+      bubble.className = isUser
+        ? 'ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-[#0B3B60] text-white px-3.5 py-2.5 leading-relaxed'
+        : 'mr-auto max-w-[88%] rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-slate-800 px-3.5 py-2.5 leading-relaxed shadow-xs';
+      bubble.textContent = text;
+      container.appendChild(bubble);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function getInstantAnswer(q) {
+      const text = q.toLowerCase();
+      const isRu = appState.lang === 'ru';
+
+      if (text.includes('cable') || text.includes('breaker') || text.includes('power') || text.includes('light') || text.includes('кабел') || text.includes('выключател') || text.includes('свет') || text.includes('питан')) {
+        return isRu
+          ? 'Мы поставляем высококачественные кабели, автоматические выключатели, системы кондиционирования электропитания и осветительные приборы. Телефоны: +91- 9458772063, +91- 8800837880 | info@brightvolt.in.'
+          : 'Brightvolt provides high-quality cables, circuit breakers, power conditioning systems, and lighting fixtures. Call +91- 9458772063 / +91- 8800837880 or email info@brightvolt.in.';
+      }
+      if (text.includes('address') || text.includes('office') || text.includes('delhi') || text.includes('okhla') || text.includes('адрес') || text.includes('офис') || text.includes('дели')) {
+        return isRu
+          ? 'Наш офис и юридический адрес: 3rd Floor, Plot no 211, Okhla Phase III, New Delhi - 110020. Телефоны: +91- 9458772063 и +91- 8800837880.'
+          : 'Our office & registered address is at 3rd Floor, Plot no 211, Okhla Phase III, New Delhi 110020 (Okhla Phse III, New Delhi -110020). Phones: +91- 9458772063 & +91- 8800837880.';
+      }
+      if (text.includes('mep') || text.includes('quote') || text.includes('direction') || text.includes('смет') || text.includes('направлен')) {
+        return isRu
+          ? 'Наши направления: Строительство и системы MEP, Поставки и логистика, Бизнес-консалтинг. Вы можете открыть любую страницу из меню «Направления».'
+          : 'Our three core directions are Construction and MEP systems, Supply & logistics, and Business consulting—each available as a dedicated page under Directions.';
+      }
+      return isRu
+        ? 'Brightvolt Contracts Private Limited (Нью-Дели) специализируется на электротехнических решениях, MEP, поставках и консалтинге. Свяжитесь с нами: +91- 9458772063 | info@brightvolt.in.'
+        : 'Brightvolt Contracts Private Limited (New Delhi) delivers electrical engineering, MEP systems, supply logistics, and business consulting. Reach us at +91- 9458772063 or info@brightvolt.in.';
+    }
+
+    function setProjectSearch(val) {
+      appState.projectSearch = val;
+      renderCurrentRoute(false);
+    }
+
+    function setNewsFilter(filter) {
+      appState.newsFilter = filter;
+      renderCurrentRoute(false);
+    }
+
+    function setNewsSearch(val) {
+      appState.newsSearch = val;
+      renderCurrentRoute(false);
+    }
+
+    function handleProjectInquirySubmit(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const name = formData.get('fullName');
+      const ticketId = 'BV-' + Math.floor(100000 + Math.random() * 900000);
+      const box = document.getElementById('inquiry-ticket-box');
+      box.innerHTML = appState.lang === 'ru'
+        ? `<div class="font-extrabold">Заявка успешно зарегистрирована! Номер обращения: <span class="text-[#0B3B60]">${ticketId}</span></div><div>Уважаемый(ая) ${name}, наш инженерный отдел (info@brightvolt.in) свяжется с вами в ближайшее время.</div>`
+        : `<div class="font-extrabold">Inquiry Confirmed! Reference Ticket ID: <span class="text-[#0B3B60]">${ticketId}</span></div><div>Thank you, ${name}. Our New Delhi engineering desk (info@brightvolt.in) will respond shortly.</div>`;
+      box.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // Dynamic Modals (Case Study, Article Reader, Legal Notice, Privacy)
+    function openCaseStudyModal(projectId) {
+      const p = projectsData.find(item => item.id === projectId);
+      if (!p) return;
+      const isRu = appState.lang === 'ru';
+      document.getElementById('modal-badge').textContent = `${p.id} • ${isRu ? p.catLabelRu : p.catLabelEn}`;
+      document.getElementById('modal-title').textContent = isRu ? p.titleRu : p.titleEn;
+      const scopes = isRu ? p.scopeRu : p.scopeEn;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="grid sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
+          <div><span class="text-slate-400 block">${isRu ? 'Локация' : 'Location'}</span><strong class="text-slate-900">${isRu ? p.locationRu : p.locationEn}</strong></div>
+          <div><span class="text-slate-400 block">${isRu ? 'Показатели' : 'Key Metric'}</span><strong class="text-[#E51E25]">${p.metric}</strong></div>
+          <div><span class="text-slate-400 block">${isRu ? 'Срок' : 'Timeline'}</span><strong class="text-[#0B3B60]">${p.timeline}</strong></div>
+        </div>
+        <p>${isRu ? p.summaryRu : p.summaryEn}</p>
+        <div>
+          <h4 class="font-bold text-slate-900 text-sm mb-2">${isRu ? 'Выполненный объем работ:' : 'Technical Scope Delivered:'}</h4>
+          <ul class="space-y-1.5 text-sm">
+            ${scopes.map(s => `<li class="flex items-start gap-2"><span class="text-[#F38218] font-bold">✓</span><span>${s}</span></li>`).join('')}
+          </ul>
+        </div>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+    }
+
+    function openArticleModal(newsId) {
+      const n = newsData.find(item => item.id === newsId);
+      if (!n) return;
+      const isRu = appState.lang === 'ru';
+      document.getElementById('modal-badge').textContent = `${isRu ? n.catLabelRu : n.catLabelEn} • ${n.date}`;
+      document.getElementById('modal-title').textContent = isRu ? n.titleRu : n.titleEn;
+      document.getElementById('modal-body').innerHTML = `
+        <p class="font-medium text-slate-800">${isRu ? n.excerptRu : n.excerptEn}</p>
+        <p>${isRu ? n.bodyRu : n.bodyEn}</p>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+    }
+
+    function openLegalModal(type) {
+      const isRu = appState.lang === 'ru';
+      if (type === 'privacy') {
+        document.getElementById('modal-badge').textContent = 'Brightvolt Contracts Private Limited';
+        document.getElementById('modal-title').textContent = isRu ? 'Политика конфиденциальности' : 'Privacy Policy';
+        document.getElementById('modal-body').innerHTML = isRu
+          ? `<p><strong>Brightvolt Contracts Private Limited</strong> обеспечивает защиту персональных и корпоративных данных клиентов. Информация, переданная через формы заявок или онлайн-чат, используется исключительно для подготовки коммерческих предложений и инженерных консультаций.</p><p>Контактный email: info@brightvolt.in</p>`
+          : `<p><strong>Brightvolt Contracts Private Limited</strong> safeguards all client and partner information. Contact details submitted via our inquiry forms or live assistant are used strictly to prepare engineering proposals, product quotes, and consultations.</p><p>For privacy inquiries, write to info@brightvolt.in.</p>`;
+      } else {
+        document.getElementById('modal-badge').textContent = 'Corporate Registration';
+        document.getElementById('modal-title').textContent = isRu ? 'Юридическое уведомление' : 'Legal Notice';
+        document.getElementById('modal-body').innerHTML = isRu
+          ? `<p><strong>Brightvolt Contracts Private Limited</strong><br/>Юридический адрес: 3rd Floor, Plot no 211, Okhla Phse III, New Delhi -110020</p><p>Телефоны: +91- 9458772063, +91- 8800837880 | Email: info@brightvolt.in</p>`
+          : `<p><strong>Brightvolt Contracts Private Limited</strong><br/>Registered Address: 3rd Floor, Plot no 211, Okhla Phse III, New Delhi -110020</p><p>Phones: +91- 9458772063, +91- 8800837880 | Email: info@brightvolt.in</p>`;
+      }
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+    }
+
+    function closeDynamicModal() {
+      document.getElementById('dynamic-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // ROUTER & NAVIGATION CONTROLLER
+    // =========================================================================
+
+    const validRoutes = ['home', 'mep', 'logistics', 'consulting', 'projects', 'founder', 'news', 'contact'];
+
+    function navigateTo(route) {
+      if (!validRoutes.includes(route)) route = 'home';
+      appState.route = route;
+      if (window.location.hash !== '#' + route) {
+        history.pushState(null, '', '#' + route);
+      }
+      renderCurrentRoute(true);
+    }
+
+    function renderCurrentRoute(scrollToTop = true) {
+      const viewport = document.getElementById('app-viewport');
+      switch (appState.route) {
+        case 'mep': viewport.innerHTML = renderMepPage(); break;
+        case 'logistics': viewport.innerHTML = renderLogisticsPage(); break;
+        case 'consulting': viewport.innerHTML = renderConsultingPage(); break;
+        case 'projects': viewport.innerHTML = renderProjectsPage(); break;
+        case 'founder': viewport.innerHTML = renderFounderPage(); break;
+        case 'news': viewport.innerHTML = renderNewsPage(); break;
+        case 'contact': viewport.innerHTML = renderContactPage(); break;
+        default: viewport.innerHTML = renderHomePage(); break;
+      }
+
+      // Highlight active navigation link
+      document.querySelectorAll('.nav-link').forEach(el => {
+        const r = el.getAttribute('data-route');
+        if (r === appState.route) {
+          el.className = "nav-link px-3.5 py-2 rounded-lg text-sm font-bold text-[#115588] bg-blue-50/90 transition-colors";
+        } else {
+          el.className = "nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#115588] hover:bg-blue-50/70 transition-colors";
+        }
+      });
+
+      const dirBtn = document.getElementById('nav-directions-btn');
+      if (['mep', 'logistics', 'consulting'].includes(appState.route)) {
+        dirBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-bold text-[#E51E25] bg-orange-50/90 transition-colors focus:outline-none";
+      } else {
+        dirBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#115588] hover:bg-blue-50/70 transition-colors focus:outline-none";
+      }
+
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      if (appState.route === 'home') {
+        startHeroCanvasRenderer();
+        syncHeroVideoPlayback();
+        restartHeroAutoSlider();
+      } else if (heroCanvasRaf) {
+        cancelAnimationFrame(heroCanvasRaf);
+        heroCanvasRaf = null;
+      }
+    }
+
+    function askQuickQuestion(topic) {
+      const prompts = appState.lang === 'ru'
+        ? { products: "Какие кабели и выключатели вы поставляете?", mep: "Расскажите о системах MEP и расчете сметы.", contact: "Какой адрес у вашего офиса в Нью-Дели?" }
+        : { products: "What cables, circuit breakers, and lighting do you provide?", mep: "Tell me about Construction & MEP systems and BOQ quotes.", contact: "Where is your New Delhi office located?" };
+      const q = prompts[topic];
+      appendQaMessage(q, true);
+      setTimeout(() => appendQaMessage(getInstantAnswer(q), false), 220);
+    }
+
+    function handleQaSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('qa-input');
+      const val = input.value.trim();
+      if (!val) return;
+      appendQaMessage(val, true);
+      input.value = '';
+      setTimeout(() => appendQaMessage(getInstantAnswer(val), false), 220);
+    }
+
+    // Initialize App on Load & Hash Change
+    window.addEventListener('hashchange', () => {
+      const hashRoute = window.location.hash.replace('#', '');
+      if (validRoutes.includes(hashRoute) && hashRoute !== appState.route) {
+        appState.route = hashRoute;
+        renderCurrentRoute(true);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const initialHash = window.location.hash.replace('#', '');
+      if (validRoutes.includes(initialHash)) {
+        appState.route = initialHash;
+      }
+      setLanguage('en');
+    });
+  </script>
+</body>
+</html>
